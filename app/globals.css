@@ -1,0 +1,74 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face { font-family: "Instrument Serif"; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/instrument-serif-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: "Instrument Serif"; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/instrument-serif-latin-ext.woff2) format("woff2"); unicode-range: U+0100-0130, U+0132-02BA, U+1E00-1EFF; }
+@font-face { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; font-display: swap; src: url(/fonts/instrument-serif-italic-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; font-display: swap; src: url(/fonts/instrument-serif-italic-latin-ext.woff2) format("woff2"); unicode-range: U+0100-0130, U+0132-02BA, U+1E00-1EFF; }
+@font-face { font-family: "Pixelify Sans"; font-weight: 400 700; font-display: swap; src: url(/fonts/pixelify-sans.woff2) format("woff2"); }
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-pixel: "Pixelify Sans", ui-monospace, monospace;
+
+  --color-background: #08080a;
+  --color-foreground: #f4f1ee;
+  --color-muted: #8f8a87;
+  --color-card: #0f0f12;
+  --color-border: rgb(255 255 255 / 0.08);
+  --color-crimson: #e5323f;
+  --color-crimson-soft: #ff5a66;
+  --color-ember: #ff8a5c;
+
+  --animate-marquee: marquee var(--duration) infinite linear;
+  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+  --animate-shimmer-slide: shimmer-slide var(--speed) ease-in-out infinite alternate;
+  --animate-spin-around: spin-around calc(var(--speed) * 2) infinite linear;
+  --animate-shine: shine var(--duration) infinite linear;
+  --animate-shiny-text: shiny-text 8s infinite;
+}
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(calc(-100% - var(--gap))); } }
+@keyframes marquee-vertical { from { transform: translateY(0); } to { transform: translateY(calc(-100% - var(--gap))); } }
+@keyframes shimmer-slide { to { transform: translate(calc(100cqw - 100%), 0); } }
+@keyframes spin-around {
+  0% { transform: translateZ(0) rotate(0); }
+  15%, 35% { transform: translateZ(0) rotate(90deg); }
+  65%, 85% { transform: translateZ(0) rotate(270deg); }
+  100% { transform: translateZ(0) rotate(360deg); }
+}
+@keyframes shine { 0% { background-position: 0% 0%; } 50% { background-position: 100% 100%; } to { background-position: 0% 0%; } }
+@keyframes shiny-text {
+  0%, 90%, 100% { background-position: calc(-100% - var(--shiny-width)) 0; }
+  30%, 60% { background-position: calc(100% + var(--shiny-width)) 0; }
+}
+@keyframes sprite { from { background-position: 0 0; } to { background-position: calc(var(--f) * 100% / (var(--f) - 1)) 0; } }
+
+html { scroll-behavior: smooth; color-scheme: dark; }
+body { background: var(--color-background); color: var(--color-foreground); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+::selection { background: var(--color-crimson); color: white; }
+
+/* bilingual text: both languages are in the HTML, the inline script picks one before paint */
+html[data-lang="tr"] [data-l="en"], html[data-lang="en"] [data-l="tr"] { display: none !important; }
+
+.pixelated { image-rendering: pixelated; }
+.sprite { --f: 4; background-repeat: no-repeat; background-size: calc(var(--f) * 100%) 100%; image-rendering: pixelated; animation: sprite .8s steps(var(--f)) infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* legal text */
+.legal { color: rgb(244 241 238 / 0.82); line-height: 1.75; }
+.legal .meta { color: var(--color-muted); font-size: .875rem; }
+.legal h2 { color: var(--color-foreground); font-size: 1.375rem; font-weight: 600; letter-spacing: -0.02em; margin: 2.75rem 0 .75rem; }
+.legal p { margin: 0 0 1rem; }
+.legal ul { list-style: disc; padding-left: 1.25rem; margin: 0 0 1rem; }
+.legal li { margin-bottom: .6rem; }
+.legal li::marker { color: var(--color-crimson-soft); }
+.legal a { color: var(--color-crimson-soft); text-underline-offset: 3px; }
+.legal a:hover { text-decoration: underline; }
+.legal strong { color: var(--color-foreground); font-weight: 600; }
+.legal code { font-family: var(--font-mono); font-size: .85em; background: rgb(255 255 255 / .06); padding: .1em .4em; border-radius: .35em; }
