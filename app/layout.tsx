@@ -18,7 +18,13 @@ export const metadata: Metadata = {
     type: "website",
   },
   twitter: { card: "summary_large_image" },
-  icons: { icon: "/img/favicon.svg", apple: "/img/apple-touch-icon.png" },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/img/favicon.svg", type: "image/svg+xml" },
+    ],
+    apple: "/img/apple-touch-icon.png",
+  },
 }
 
 export const viewport: Viewport = { themeColor: "#08080a" }
