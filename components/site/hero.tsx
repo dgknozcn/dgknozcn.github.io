@@ -81,13 +81,16 @@ export function Hero() {
         <div className="relative mx-auto mt-20 flex max-w-5xl items-end justify-center gap-4 px-6 md:mt-24 md:gap-8">
           <div aria-hidden className="absolute inset-x-10 bottom-0 top-1/3 -z-10 rounded-full bg-crimson/25 blur-[100px]" />
           <div className="hidden w-[24%] translate-y-10 -rotate-6 opacity-90 sm:block">
-            <Iphone src="/img/ss-04_menu_characters.webp" />
+            <div data-l="tr"><Iphone src="/img/ss-04_menu_characters.webp" /></div>
+            <div data-l="en"><Iphone src="/img/ss-en-menu_characters.webp" /></div>
           </div>
           <div className="w-[56%] max-w-[300px] sm:w-[30%]">
-            <Iphone src="/img/ss-01_play_170.webp" />
+            <div data-l="tr"><Iphone src="/img/ss-01_play_170.webp" /></div>
+            <div data-l="en"><Iphone src="/img/ss-en-play.webp" /></div>
           </div>
           <div className="hidden w-[24%] translate-y-10 rotate-6 opacity-90 sm:block">
-            <Iphone src="/img/ss-03_relic.webp" />
+            <div data-l="tr"><Iphone src="/img/ss-03_relic.webp" /></div>
+            <div data-l="en"><Iphone src="/img/ss-en-relic.webp" /></div>
           </div>
         </div>
       </BlurFade>

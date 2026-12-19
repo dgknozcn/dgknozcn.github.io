@@ -239,7 +239,16 @@ const stats = [
   { n: 1, icon: Hand, tr: "el yeter", en: "hand is enough" },
 ]
 
-const shots = ["cn-01_kizil_ay", "cn-02_tek_parmak", "cn-03_relikler", "cn-04_karakterler", "cn-05_yetenek_agaci", "cn-06_lanetli_alanlar", "cn-07_safak", "cn-08_tek_el"]
+const shots = [
+  ["cn-01_kizil_ay", "cn-en-01_blood_moon"],
+  ["cn-02_tek_parmak", "cn-en-02_one_thumb"],
+  ["cn-03_relikler", "cn-en-03_relics"],
+  ["cn-04_karakterler", "cn-en-04_heroes"],
+  ["cn-05_yetenek_agaci", "cn-en-05_skill_tree"],
+  ["cn-06_lanetli_alanlar", "cn-en-06_bosses"],
+  ["cn-07_safak", "cn-en-07_dawn"],
+  ["cn-08_tek_el", "cn-en-08_short_runs"],
+]
 
 export function CrimsonNight() {
   return (
@@ -248,7 +257,8 @@ export function CrimsonNight() {
       <div className="mx-auto grid max-w-6xl items-center gap-16 px-6 lg:grid-cols-[0.85fr_1.15fr]">
         <BlurFade inView direction="right" className="relative mx-auto w-full max-w-[320px]">
           <div aria-hidden className="absolute inset-8 -z-10 rounded-full bg-crimson/30 blur-[80px]" />
-          <Iphone src="/img/ss-02_play_210.webp" />
+          <div data-l="tr"><Iphone src="/img/ss-02_play_210.webp" /></div>
+            <div data-l="en"><Iphone src="/img/ss-en-boss.webp" /></div>
           <div className="absolute -right-6 top-24 hidden rounded-2xl border border-white/10 bg-black/70 px-4 py-3 shadow-2xl backdrop-blur-xl sm:block">
             <div className="flex items-center gap-2 text-xs text-muted"><Flame className="size-3.5 text-ember" /><T tr="Kızıl Ay Laneti" en="Blood Moon Curse" /></div>
             <div className="mt-1 text-sm font-medium"><T tr="Düşmanlar güçleniyor" en="Enemies grow stronger" /></div>
@@ -297,8 +307,11 @@ export function CrimsonNight() {
 
       <div className="relative mt-20">
         <Marquee pauseOnHover className="[--duration:60s] [--gap:1.25rem]">
-          {shots.map((s) => (
-            <img key={s} src={`/img/${s}.webp`} alt="Crimson Night: Blood Moon" loading="lazy" width={600} height={1305} className="h-[380px] w-auto rounded-[22px] border border-white/10 md:h-[460px]" />
+          {shots.map(([tr, en]) => (
+            <span key={tr} className="contents">
+              <img data-l="tr" src={`/img/${tr}.webp`} alt="Crimson Night: Blood Moon" loading="lazy" width={600} height={1305} className="h-[380px] w-auto rounded-[22px] border border-white/10 md:h-[460px]" />
+              <img data-l="en" src={`/img/${en}.webp`} alt="Crimson Night: Blood Moon" loading="lazy" width={600} height={1305} className="h-[380px] w-auto rounded-[22px] border border-white/10 md:h-[460px]" />
+            </span>
           ))}
         </Marquee>
         <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 w-1/6 bg-gradient-to-r from-background" />
