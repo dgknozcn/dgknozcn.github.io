@@ -1,0 +1,41 @@
+{
+  "_note": "Oyunun koduna dağınık olan, elle yazılan wiki metinleri. Yeni mod eklemek için 'modes' listesine bir kayıt ekle; 'id' benzersiz olsun, 'dailyMods': true olan mod günlük değiştirici listesini de gösterir.",
+  "modes": [
+    {
+      "id": "story",
+      "icon": "icon_moon",
+      "name": {"tr": "Hikâye", "en": "Story"},
+      "tagline": {"tr": "Şafağa kadar dayan, boss'u yen, sıradaki haritayı aç.", "en": "Hold out until dawn, beat the boss, unlock the next map."},
+      "points": [
+        {"tr": "Her haritada 5 dakika boyunca giderek yoğunlaşan dalgalar gelir; sonunda haritanın boss'u uyanır.", "en": "Each map throws 5 minutes of ever-thickening waves at you, then the map's boss wakes up."},
+        {"tr": "Boss'u yenmek bir sonraki haritayı açar ve Kan Yakutu ile büyük sandık kazandırır.", "en": "Beating the boss unlocks the next map and rewards Blood Rubies and a big chest."},
+        {"tr": "İki zorluk var: Normal ve Kâbus. Kâbus'ta düşmanlar daha güçlüdür, ödüller %75 fazladır.", "en": "Two difficulties: Normal and Nightmare. Nightmare enemies hit harder and rewards are 75% higher."}
+      ],
+      "showDifficulties": true
+    },
+    {
+      "id": "endless",
+      "icon": "icon_damage",
+      "name": {"tr": "Sonsuz Mod", "en": "Endless Mode"},
+      "tagline": {"tr": "Gece hiç bitmez. Ne kadar dayanabilirsin?", "en": "The night never ends. How long can you last?"},
+      "points": [
+        {"tr": "Unutulmuş Mezarlık'ta, sabit Normal zorlukta oynanır; böylece dünya sıralaması adil kalır.", "en": "Played in the Forgotten Graveyard on fixed Normal difficulty, so the world leaderboard stays fair."},
+        {"tr": "İlk 5 dakikadan sonra düşmanların canı ve hasarı sürekli artar, daha sık ve kalabalık gelirler.", "en": "After the first 5 minutes enemy health and damage keep rising, and they come faster and in bigger groups."},
+        {"tr": "Her 5 dakikada bir boss gelir; her yeni boss bir öncekinden daha dayanıklıdır.", "en": "A boss arrives every 5 minutes, each one tougher than the last."},
+        {"tr": "Her 45 saniyede bir özel olay: sürüler, halkalar, elitler ve Cellat.", "en": "A special event every 45 seconds: swarms, rings, elites and the Executioner."},
+        {"tr": "Skor hayatta kalınan süredir; kullanıcı adınla dünya sıralamasına girersin.", "en": "Your score is the time you survive; you join the world leaderboard with your username."}
+      ]
+    },
+    {
+      "id": "daily",
+      "icon": "icon_meta_greed",
+      "name": {"tr": "Günlük Meydan Okuma", "en": "Daily Challenge"},
+      "tagline": {"tr": "Herkes için aynı gün, aynı karakter, aynı kurallar.", "en": "Same day, same hero, same rules for everyone."},
+      "points": [
+        {"tr": "Her gün karakter, harita ve iki değiştirici tarihe göre seçilir; dünyadaki herkes aynı turu oynar.", "en": "Each day a hero, a map and two modifiers are picked from the date; everyone in the world plays the same run."},
+        {"tr": "Tamamlamak 80 Ay Taşı ve 1 Kan Yakutu verir; kazanırsan 2 Kan Yakutu daha.", "en": "Finishing it gives 80 Moonstones and 1 Blood Ruby; winning adds 2 more Blood Rubies."}
+      ],
+      "dailyMods": true
+    }
+  ]
+}

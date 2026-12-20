@@ -227,14 +227,14 @@ const features = [
   { icon: Hand, tr: ["Tek parmak", "Ekranın altında sürükle; silahların en yakın düşmana kendiliğinden saldırır."], en: ["One thumb", "Drag at the bottom of the screen; your weapons auto-target the closest enemy."] },
   { icon: Sparkles, tr: ["Silah evrimleri", "Doğru pasifle birleşen silahlar çok daha güçlü hâllerine dönüşür."], en: ["Weapon evolutions", "Pair a weapon with the right passive and it transforms into something far deadlier."] },
   { icon: Gem, tr: ["Relikler", "Nadir, destansı ve efsanevi reliklerle her turda farklı bir yapı kur."], en: ["Relics", "Rare, epic and legendary relics make every build different."] },
-  { icon: Crown, tr: ["Dev bosslar", "Kızıl Lord ve Kök Ana, kendi haritalarında seni bekliyor."], en: ["Giant bosses", "The Crimson Lord and the Root Mother await on their own maps."] },
+  { icon: Crown, tr: ["Dev bosslar", "Kızıl Lord, Kök Ana ve Kanlı Kontes, kendi haritalarında seni bekliyor."], en: ["Giant bosses", "The Crimson Lord, the Root Mother and the Blood Countess await on their own maps."] },
   { icon: InfinityIcon, tr: ["Sonsuz Mod", "Ölene kadar süren turlar ve çevrim içi liderlik tablosu."], en: ["Endless Mode", "Runs that last until you fall, with an online leaderboard."] },
   { icon: WifiOff, tr: ["Çevrim dışı", "İnternet gerekmez, hesap açman gerekmez."], en: ["Offline", "No connection and no account required."] },
 ]
 
 const stats = [
-  { n: 5, icon: Swords, tr: "kahraman", en: "heroes" },
-  { n: 2, icon: Map, tr: "lanetli harita", en: "cursed maps" },
+  { n: 15, icon: Swords, tr: "kahraman", en: "heroes" },
+  { n: 3, icon: Map, tr: "lanetli harita", en: "cursed maps" },
   { n: 5, icon: Timer, tr: "dakikalık turlar", en: "minute runs" },
   { n: 1, icon: Hand, tr: "el yeter", en: "hand is enough" },
 ]
@@ -326,6 +326,9 @@ export function CrimsonNight() {
             <span className="block text-lg font-semibold tracking-tight">App Store</span>
           </span>
         </span>
+        <a href="/crimson-night/wiki" className="inline-flex items-center gap-1.5 rounded-2xl border border-white/12 px-5 py-3 text-sm font-medium text-foreground/90 transition-colors hover:border-crimson-soft/50 hover:text-foreground">
+          <T tr="Oyun wikisi" en="Game wiki" /> <ArrowRight className="size-4" />
+        </a>
         <a href="/crimson-night-privacy.html" className="text-sm text-muted underline-offset-4 hover:text-foreground hover:underline">
           <T tr="Gizlilik politikası" en="Privacy policy" />
         </a>

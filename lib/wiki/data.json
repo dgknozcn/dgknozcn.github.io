@@ -1,0 +1,5267 @@
+{
+ "game": "Crimson Night: Blood Moon",
+ "sourceCommit": "49fff92",
+ "weaponMaxLevel": 6,
+ "passiveMaxLevel": 5,
+ "elite": {
+  "health": 6.0,
+  "damage": 1.5,
+  "scale": 1.5,
+  "xp": 5
+ },
+ "endless": {
+  "BASE_TIME": 300.0,
+  "BOSS_EVERY": 300.0,
+  "EVENT_EVERY": 45.0,
+  "BOSS_HP_STEP": 0.75
+ },
+ "maps": [
+  {
+   "id": "graveyard",
+   "name": {
+    "tr": "Unutulmuş Mezarlık",
+    "en": "Forgotten Graveyard"
+   },
+   "desc": {
+    "tr": "Kızıl ayın altında unutulmuş mezarlar. Kızıl Lord gece yarısı uyanır.",
+    "en": "Forgotten graves under the crimson moon. The Crimson Lord wakes at midnight."
+   },
+   "danger": 1,
+   "unlock": null,
+   "boss": "night_lord",
+   "bossTime": 300.0,
+   "fog": false,
+   "obstacles": 0,
+   "ground": {
+    "src": "/wiki/cn/arena_ground.png",
+    "frames": 1,
+    "w": 64,
+    "h": 64
+   },
+   "enemies": [
+    "shadow",
+    "bat",
+    "wolf",
+    "exploder",
+    "wisp",
+    "ghoul",
+    "bone_archer",
+    "carrion_crow",
+    "shield_skeleton",
+    "gargoyle",
+    "blood_fly",
+    "necromancer",
+    "mummy"
+   ],
+   "events": [
+    {
+     "time": 60.0,
+     "type": "ring",
+     "enemy": "shadow",
+     "count": 10
+    },
+    {
+     "time": 90.0,
+     "type": "elite",
+     "enemy": "ghoul"
+    },
+    {
+     "time": 130.0,
+     "type": "swarm",
+     "enemy": "bat",
+     "count": 14
+    },
+    {
+     "time": 150.0,
+     "type": "map",
+     "event": "blood_rain"
+    },
+    {
+     "time": 180.0,
+     "type": "ring",
+     "enemy": "wolf",
+     "count": 10
+    },
+    {
+     "time": 200.0,
+     "type": "elite",
+     "enemy": "wolf"
+    },
+    {
+     "time": 215.0,
+     "type": "elite",
+     "enemy": "necromancer"
+    },
+    {
+     "time": 230.0,
+     "type": "swarm",
+     "enemy": "blood_fly",
+     "count": 18
+    },
+    {
+     "time": 240.0,
+     "type": "ring",
+     "enemy": "ghoul",
+     "count": 10
+    },
+    {
+     "time": 255.0,
+     "type": "swarm",
+     "enemy": "exploder",
+     "count": 8
+    },
+    {
+     "time": 270.0,
+     "type": "elite",
+     "enemy": "wisp"
+    }
+   ]
+  },
+  {
+   "id": "cursed_forest",
+   "name": {
+    "tr": "Lanetli Orman",
+    "en": "Cursed Forest"
+   },
+   "desc": {
+    "tr": "Sisli ağaçlar görüşü kısıtlar. Kök Ana ormanın derinliğinde bekler.",
+    "en": "Misty trees limit your sight. The Root Mother waits deep in the forest."
+   },
+   "danger": 2,
+   "unlock": "graveyard",
+   "boss": "root_mother",
+   "bossTime": 300.0,
+   "fog": true,
+   "obstacles": 26,
+   "ground": {
+    "src": "/wiki/cn/forest_ground.png",
+    "frames": 1,
+    "w": 64,
+    "h": 64
+   },
+   "enemies": [
+    "shadow",
+    "root_spawn",
+    "bat",
+    "wolf",
+    "exploder",
+    "wisp",
+    "ghoul",
+    "bone_archer",
+    "web_spinner",
+    "burrower",
+    "plague_monk",
+    "necromancer",
+    "bone_pile",
+    "werewolf"
+   ],
+   "events": [
+    {
+     "time": 45.0,
+     "type": "map",
+     "event": "spirit_storm"
+    },
+    {
+     "time": 70.0,
+     "type": "ring",
+     "enemy": "root_spawn",
+     "count": 8
+    },
+    {
+     "time": 95.0,
+     "type": "elite",
+     "enemy": "wolf"
+    },
+    {
+     "time": 120.0,
+     "type": "map",
+     "event": "holy_ground"
+    },
+    {
+     "time": 150.0,
+     "type": "swarm",
+     "enemy": "bat",
+     "count": 14
+    },
+    {
+     "time": 175.0,
+     "type": "map",
+     "event": "blood_rain"
+    },
+    {
+     "time": 200.0,
+     "type": "ring",
+     "enemy": "wolf",
+     "count": 10
+    },
+    {
+     "time": 215.0,
+     "type": "elite",
+     "enemy": "necromancer"
+    },
+    {
+     "time": 230.0,
+     "type": "map",
+     "event": "spirit_storm"
+    },
+    {
+     "time": 240.0,
+     "type": "elite",
+     "enemy": "werewolf"
+    },
+    {
+     "time": 250.0,
+     "type": "ring",
+     "enemy": "root_spawn",
+     "count": 12
+    },
+    {
+     "time": 265.0,
+     "type": "map",
+     "event": "holy_ground"
+    },
+    {
+     "time": 275.0,
+     "type": "elite",
+     "enemy": "ghoul"
+    }
+   ]
+  },
+  {
+   "id": "castle",
+   "name": {
+    "tr": "Terk Edilmiş Şato",
+    "en": "Abandoned Castle"
+   },
+   "desc": {
+    "tr": "Kanlı Kontes'in şatosu. Kalkanlı iskeletler, tarikatçılar ve Cellat koridorlarda dolaşır.",
+    "en": "The Blood Countess's castle. Shield skeletons, cultists and the Executioner roam its halls."
+   },
+   "danger": 3,
+   "unlock": "cursed_forest",
+   "boss": "blood_countess",
+   "bossTime": 300.0,
+   "fog": false,
+   "obstacles": 22,
+   "ground": {
+    "src": "/wiki/cn/castle_ground.png",
+    "frames": 1,
+    "w": 64,
+    "h": 64
+   },
+   "enemies": [
+    "shadow",
+    "blood_fly",
+    "blood_slime",
+    "carrion_crow",
+    "shield_skeleton",
+    "shadow_twin",
+    "weeping_bride",
+    "chained_prisoner",
+    "crimson_eye",
+    "bell_ringer",
+    "executioner",
+    "gargoyle",
+    "mummy",
+    "blood_cultist",
+    "soul_eater",
+    "bone_pile",
+    "werewolf"
+   ],
+   "events": [
+    {
+     "time": 50.0,
+     "type": "swarm",
+     "enemy": "blood_fly",
+     "count": 20
+    },
+    {
+     "time": 80.0,
+     "type": "ring",
+     "enemy": "shield_skeleton",
+     "count": 8
+    },
+    {
+     "time": 105.0,
+     "type": "elite",
+     "enemy": "blood_slime"
+    },
+    {
+     "time": 130.0,
+     "type": "map",
+     "event": "blood_rain"
+    },
+    {
+     "time": 150.0,
+     "type": "miniboss",
+     "enemy": "executioner"
+    },
+    {
+     "time": 185.0,
+     "type": "ring",
+     "enemy": "weeping_bride",
+     "count": 8
+    },
+    {
+     "time": 205.0,
+     "type": "elite",
+     "enemy": "blood_cultist"
+    },
+    {
+     "time": 220.0,
+     "type": "map",
+     "event": "spirit_storm"
+    },
+    {
+     "time": 240.0,
+     "type": "swarm",
+     "enemy": "blood_fly",
+     "count": 26
+    },
+    {
+     "time": 255.0,
+     "type": "elite",
+     "enemy": "werewolf"
+    },
+    {
+     "time": 270.0,
+     "type": "map",
+     "event": "holy_ground"
+    },
+    {
+     "time": 280.0,
+     "type": "ring",
+     "enemy": "mummy",
+     "count": 8
+    }
+   ]
+  }
+ ],
+ "difficulties": [
+  {
+   "id": "normal",
+   "name": {
+    "tr": "Normal",
+    "en": "Normal"
+   },
+   "hp": 0.85,
+   "damage": 0.8,
+   "spawn": 0.82,
+   "reward": 1.0
+  },
+  {
+   "id": "nightmare",
+   "name": {
+    "tr": "Kâbus",
+    "en": "Nightmare"
+   },
+   "hp": 1.6,
+   "damage": 1.3,
+   "spawn": 1.35,
+   "reward": 1.75
+  }
+ ],
+ "enemies": [
+  {
+   "id": "shadow",
+   "kind": "enemy",
+   "name": {
+    "tr": "Gölge",
+    "en": "Shadow"
+   },
+   "behavior": "chase",
+   "about": {
+    "tr": "Yavaşça ama durmadan üstüne yürür.",
+    "en": "Walks toward you slowly but relentlessly."
+   },
+   "tip": {
+    "tr": "Tek başına zayıftır; kalabalık olunca alan silahları işe yarar.",
+    "en": "Weak alone; when they crowd, area weapons shine."
+   },
+   "drop": null,
+   "health": 22.0,
+   "speed": 48.0,
+   "damage": 10.0,
+   "xp": 2,
+   "maps": [
+    "graveyard",
+    "cursed_forest",
+    "castle"
+   ],
+   "sprite": {
+    "src": "/wiki/cn/shadow_move.png",
+    "frames": 4,
+    "w": 32,
+    "h": 32
+   },
+   "traits": [],
+   "inBestiary": true
+  },
+  {
+   "id": "bat",
+   "kind": "enemy",
+   "name": {
+    "tr": "Yarasa",
+    "en": "Bat"
+   },
+   "behavior": "wobble",
+   "about": {
+    "tr": "Hızlı ve dalgalı uçar, sürüler hâlinde gelir.",
+    "en": "Flies fast in waves and comes in swarms."
+   },
+   "tip": {
+    "tr": "Kaçmak zordur; çevreni temizleyen aura ve çan iyi gelir.",
+    "en": "Hard to escape; auras and the bell that clear your surroundings help."
+   },
+   "drop": null,
+   "health": 8.0,
+   "speed": 115.0,
+   "damage": 6.0,
+   "xp": 1,
+   "maps": [
+    "graveyard",
+    "cursed_forest"
+   ],
+   "sprite": {
+    "src": "/wiki/cn/bat_fly.png",
+    "frames": 4,
+    "w": 24,
+    "h": 24
+   },
+   "traits": [],
+   "inBestiary": true
+  },
+  {
+   "id": "wolf",
+   "kind": "enemy",
+   "name": {
+    "tr": "Kurt",
+    "en": "Wolf"
+   },
+   "behavior": "dash",
+   "about": {
+    "tr": "Belirli aralıklarla ani bir atılma yapar.",
+    "en": "Makes a sudden dash at regular intervals."
+   },
+   "tip": {
+    "tr": "Atılmadan önce yavaşlar; yana kaçarak atılmayı boşa çıkar.",
+    "en": "It slows down before dashing; sidestep to waste the dash."
+   },
+   "drop": null,
+   "health": 30.0,
+   "speed": 60.0,
+   "damage": 12.0,
+   "xp": 3,
+   "maps": [
+    "graveyard",
+    "cursed_forest"
+   ],
+   "sprite": {
+    "src": "/wiki/cn/wolf_move.png",
+    "frames": 6,
+    "w": 32,
+    "h": 32
+   },
+   "traits": [],
+   "inBestiary": true
+  },
+  {
+   "id": "ghoul",
+   "kind": "enemy",
+   "name": {
+    "tr": "Gulyabani",
+    "en": "Ghoul"
+   },
+   "behavior": "chase",
+   "about": {
+    "tr": "Yavaş ama çok dayanıklıdır, geri itilmeye direnir.",
+    "en": "Slow but very tough, and resists knockback."
+   },
+   "tip": {
+    "tr": "Delici mızrak ve yüksek tek hedef hasarı ile erit.",
+    "en": "Melt it with the piercing spear and high single-target damage."
+   },
+   "drop": null,
+   "health": 90.0,
+   "speed": 34.0,
+   "damage": 18.0,
+   "xp": 5,
+   "maps": [
+    "graveyard",
+    "cursed_forest"
+   ],
+   "sprite": {
+    "src": "/wiki/cn/ghoul_move.png",
+    "frames": 4,
+    "w": 40,
+    "h": 40
+   },
+   "traits": [
+    "knockback_resist"
+   ],
+   "inBestiary": true
+  },
+  {
+   "id": "wisp",
+   "kind": "enemy",
+   "name": {
+    "tr": "Fener Ruhu",
+    "en": "Lantern Spirit"
+   },
+   "behavior": "ranged",
+   "about": {
+    "tr": "Uzakta durur ve ateş topu atar.",
+    "en": "Keeps its distance and throws fireballs."
+   },
+   "tip": {
+    "tr": "Mermileri yavaştır; hareket ederken yaklaşıp öldür.",
+    "en": "Its shots are slow; close in while moving and kill it."
+   },
+   "drop": null,
+   "health": 18.0,
+   "speed": 55.0,
+   "damage": 6.0,
+   "xp": 3,
+   "maps": [
+    "graveyard",
+    "cursed_forest"
+   ],
+   "sprite": {
+    "src": "/wiki/cn/wisp_float.png",
+    "frames": 4,
+    "w": 24,
+    "h": 24
+   },
+   "traits": [],
+   "inBestiary": true
+  },
+  {
+   "id": "exploder",
+   "kind": "enemy",
+   "name": {
+    "tr": "Patlayan Ruh",
+    "en": "Exploding Spirit"
+   },
+   "behavior": "exploder",
+   "about": {
+    "tr": "Yaklaşınca fitili yanar ve patlar.",
+    "en": "Its fuse lights up when it gets close, then it explodes."
+   },
+   "tip": {
+    "tr": "Parlamaya başlayınca uzaklaş ya da fitil bitmeden öldür.",
+    "en": "Back off when it starts glowing, or kill it before the fuse runs out."
+   },
+   "drop": null,
+   "health": 14.0,
+   "speed": 78.0,
+   "damage": 6.0,
+   "xp": 2,
+   "maps": [
+    "graveyard",
+    "cursed_forest"
+   ],
+   "sprite": {
+    "src": "/wiki/cn/exploder_float.png",
+    "frames": 4,
+    "w": 24,
+    "h": 24
+   },
+   "traits": [],
+   "inBestiary": true
+  },
+  {
+   "id": "bone_archer",
+   "kind": "enemy",
+   "name": {
+    "tr": "Kemik Okçu",
+    "en": "Bone Archer"
+   },
+   "behavior": "ranged",
+   "about": {
+    "tr": "Uzaktan yavaş kemik oklar atar.",
+    "en": "Shoots slow bone arrows from afar."
+   },
+   "tip": {
+    "tr": "Önceliğin olsun; okları sürü içinde fark etmek zordur.",
+    "en": "Make it a priority; its arrows are hard to spot in a swarm."
+   },
+   "drop": null,
+   "health": 26.0,
+   "speed": 46.0,
+   "damage": 8.0,
+   "xp": 3,
+   "maps": [
+    "graveyard",
+    "cursed_forest"
+   ],
+   "sprite": {
+    "src": "/wiki/cn/bone_archer_move.png",
+    "frames": 4,
+    "w": 32,
+    "h": 32
+   },
+   "traits": [],
+   "inBestiary": true
+  },
+  {
+   "id": "necromancer",
+   "kind": "enemy",
+   "name": {
+    "tr": "Nekromant",
+    "en": "Necromancer"
+   },
+   "behavior": "necro",
+   "about": {
+    "tr": "Uzak durur, yakında ölen düşmanları diriltir.",
+    "en": "Stays away and revives enemies that die nearby."
+   },
+   "tip": {
+    "tr": "Önce onu öldür; yoksa savaş hiç bitmez.",
+    "en": "Kill it first, or the fight never ends."
+   },
+   "drop": {
+    "tr": "Elit olduğunda sandık bırakır.",
+    "en": "Drops a chest when elite."
+   },
+   "health": 60.0,
+   "speed": 40.0,
+   "damage": 10.0,
+   "xp": 6,
+   "maps": [
+    "graveyard",
+    "cursed_forest"
+   ],
+   "sprite": {
+    "src": "/wiki/cn/necromancer_move.png",
+    "frames": 4,
+    "w": 32,
+    "h": 32
+   },
+   "traits": [],
+   "inBestiary": true
+  },
+  {
+   "id": "root_spawn",
+   "kind": "enemy",
+   "name": {
+    "tr": "Kök Yaratığı",
+    "en": "Root Creature"
+   },
+   "behavior": "chase",
+   "about": {
+    "tr": "Lanetli Orman'ın kök yaratığı; yavaş ve inatçı.",
+    "en": "A root creature of the Cursed Forest; slow and stubborn."
+   },
+   "tip": {
+    "tr": "Geri itilmeye kısmen direnir; çevresinden dolaş.",
+    "en": "Partly resists knockback; go around it."
+   },
+   "drop": null,
+   "health": 55.0,
+   "speed": 30.0,
+   "damage": 14.0,
+   "xp": 3,
+   "maps": [
+    "cursed_forest"
+   ],
+   "sprite": {
+    "src": "/wiki/cn/root_spawn_move.png",
+    "frames": 4,
+    "w": 32,
+    "h": 32
+   },
+   "traits": [
+    "knockback_resist"
+   ],
+   "inBestiary": true
+  },
+  {
+   "id": "blood_fly",
+   "kind": "enemy",
+   "name": {
+    "tr": "Kan Sineği Sürüsü",
+    "en": "Blood Fly Swarm"
+   },
+   "behavior": "wobble",
+   "about": {
+    "tr": "Küçük, çok hızlı sinekler kalabalık sürüler hâlinde gelir.",
+    "en": "Small, very fast flies that come in big swarms."
+   },
+   "tip": {
+    "tr": "Tek vuruşta ölürler; alan silahları sürüyü anında siler.",
+    "en": "They die in one hit; area weapons wipe the swarm instantly."
+   },
+   "drop": null,
+   "health": 4.0,
+   "speed": 135.0,
+   "damage": 4.0,
+   "xp": 1,
+   "maps": [
+    "graveyard",
+    "castle"
+   ],
+   "sprite": {
+    "src": "/wiki/cn/blood_fly_fly.png",
+    "frames": 4,
+    "w": 16,
+    "h": 16
+   },
+   "traits": [],
+   "inBestiary": true
+  },
+  {
+   "id": "blood_slime",
+   "kind": "enemy",
+   "name": {
+    "tr": "Kan Balçığı",
+    "en": "Blood Slime"
+   },
+   "behavior": "chase",
+   "about": {
+    "tr": "Ölünce iki küçük balçığa bölünür.",
+    "en": "Splits into two small slimes when it dies."
+   },
+   "tip": {
+    "tr": "Küçükler hızlıdır; bölünmeyi alan hasarıyla karşıla.",
+    "en": "The small ones are fast; meet the split with area damage."
+   },
+   "drop": null,
+   "health": 40.0,
+   "speed": 40.0,
+   "damage": 10.0,
+   "xp": 2,
+   "maps": [
+    "castle"
+   ],
+   "sprite": {
+    "src": "/wiki/cn/blood_slime_move.png",
+    "frames": 4,
+    "w": 24,
+    "h": 24
+   },
+   "traits": [
+    "split"
+   ],
+   "inBestiary": true
+  },
+  {
+   "id": "carrion_crow",
+   "kind": "enemy",
+   "name": {
+    "tr": "Leş Kargası",
+    "en": "Carrion Crow"
+   },
+   "behavior": "dash",
+   "about": {
+    "tr": "Havada süzülür, aniden pike yapar.",
+    "en": "Glides through the air and suddenly dives."
+   },
+   "tip": {
+    "tr": "Pikeden hemen önce yana kaç.",
+    "en": "Dodge sideways right before the dive."
+   },
+   "drop": null,
+   "health": 12.0,
+   "speed": 90.0,
+   "damage": 7.0,
+   "xp": 1,
+   "maps": [
+    "graveyard",
+    "castle"
+   ],
+   "sprite": {
+    "src": "/wiki/cn/carrion_crow_fly.png",
+    "frames": 4,
+    "w": 24,
+    "h": 24
+   },
+   "traits": [],
+   "inBestiary": true
+  },
+  {
+   "id": "shield_skeleton",
+   "kind": "enemy",
+   "name": {
+    "tr": "Kalkanlı İskelet",
+    "en": "Shield Skeleton"
+   },
+   "behavior": "chase",
+   "about": {
+    "tr": "Mezar taşı kalkanı önden gelen hasarın çoğunu engeller.",
+    "en": "Its tombstone shield blocks most damage from the front."
+   },
+   "tip": {
+    "tr": "Arkasından vur: bumerang, kırbaç ve auralar kalkanı aşar.",
+    "en": "Hit it from behind: boomerangs, whips and auras get past the shield."
+   },
+   "drop": null,
+   "health": 45.0,
+   "speed": 38.0,
+   "damage": 11.0,
+   "xp": 3,
+   "maps": [
+    "graveyard",
+    "castle"
+   ],
+   "sprite": {
+    "src": "/wiki/cn/shield_skeleton_move.png",
+    "frames": 4,
+    "w": 32,
+    "h": 32
+   },
+   "traits": [
+    "shield_front",
+    "knockback_resist"
+   ],
+   "inBestiary": true
+  },
+  {
+   "id": "gargoyle",
+   "kind": "enemy",
+   "name": {
+    "tr": "Taş Gargoyl",
+    "en": "Stone Gargoyle"
+   },
+   "behavior": "statue",
+   "about": {
+    "tr": "Heykel gibi durur, hasar almaz; yaklaşınca uyanıp hızla saldırır.",
+    "en": "Stands still like a statue and takes no damage; wakes up and attacks fast when you get close."
+   },
+   "tip": {
+    "tr": "Uzaktan dolaş ya da uyanınca hemen odaklan.",
+    "en": "Walk around it from afar, or focus it as soon as it wakes."
+   },
+   "drop": null,
+   "health": 90.0,
+   "speed": 85.0,
+   "damage": 15.0,
+   "xp": 5,
+   "maps": [
+    "graveyard",
+    "castle"
+   ],
+   "sprite": {
+    "src": "/wiki/cn/gargoyle_move.png",
+    "frames": 4,
+    "w": 32,
+    "h": 32
+   },
+   "traits": [
+    "knockback_resist",
+    "wake_range"
+   ],
+   "inBestiary": true
+  },
+  {
+   "id": "mummy",
+   "kind": "enemy",
+   "name": {
+    "tr": "Sargılı Ölü",
+    "en": "Mummy"
+   },
+   "behavior": "chase",
+   "about": {
+    "tr": "Yavaş ve dayanıklı; ölünce yavaşlatan sargı alanı bırakır.",
+    "en": "Slow and tough; leaves a slowing patch of bandages when it dies."
+   },
+   "tip": {
+    "tr": "Öldürdüğün yerde durma, alandan çık.",
+    "en": "Don't stand where it died; get out of the patch."
+   },
+   "drop": null,
+   "health": 110.0,
+   "speed": 28.0,
+   "damage": 16.0,
+   "xp": 5,
+   "maps": [
+    "graveyard",
+    "castle"
+   ],
+   "sprite": {
+    "src": "/wiki/cn/mummy_move.png",
+    "frames": 4,
+    "w": 32,
+    "h": 32
+   },
+   "traits": [
+    "death_zone",
+    "knockback_resist"
+   ],
+   "inBestiary": true
+  },
+  {
+   "id": "burrower",
+   "kind": "enemy",
+   "name": {
+    "tr": "Toprak Altı Ölüsü",
+    "en": "Burrowing Dead"
+   },
+   "behavior": "burrow",
+   "about": {
+    "tr": "Toprak altında yaklaşır, vurulamaz; yanında aniden çıkar.",
+    "en": "Approaches underground where it can't be hit, then bursts out next to you."
+   },
+   "tip": {
+    "tr": "Yerdeki titreyen halkayı görünce uzaklaş.",
+    "en": "Move away when you see the shaking ring on the ground."
+   },
+   "drop": null,
+   "health": 45.0,
+   "speed": 45.0,
+   "damage": 14.0,
+   "xp": 3,
+   "maps": [
+    "cursed_forest"
+   ],
+   "sprite": {
+    "src": "/wiki/cn/burrower_move.png",
+    "frames": 4,
+    "w": 32,
+    "h": 32
+   },
+   "traits": [],
+   "inBestiary": true
+  },
+  {
+   "id": "web_spinner",
+   "kind": "enemy",
+   "name": {
+    "tr": "Ağ Örücü",
+    "en": "Web Spinner"
+   },
+   "behavior": "ranged",
+   "about": {
+    "tr": "Uzaktan ayağının altına yavaşlatan ağ atar.",
+    "en": "Throws a slowing web under your feet from afar."
+   },
+   "tip": {
+    "tr": "Ağ inmeden önce yerini değiştir.",
+    "en": "Change position before the web lands."
+   },
+   "drop": null,
+   "health": 35.0,
+   "speed": 60.0,
+   "damage": 8.0,
+   "xp": 3,
+   "maps": [
+    "cursed_forest"
+   ],
+   "sprite": {
+    "src": "/wiki/cn/web_spinner_move.png",
+    "frames": 4,
+    "w": 32,
+    "h": 32
+   },
+   "traits": [
+    "web"
+   ],
+   "inBestiary": true
+  },
+  {
+   "id": "plague_monk",
+   "kind": "enemy",
+   "name": {
+    "tr": "Vebalı Keşiş",
+    "en": "Plague Monk"
+   },
+   "behavior": "chase",
+   "about": {
+    "tr": "Arkasında zehirli bir iz bırakır.",
+    "en": "Leaves a poisonous trail behind it."
+   },
+   "tip": {
+    "tr": "Peşinden yürüme; izin yanından dolaş.",
+    "en": "Don't walk behind it; go around the trail."
+   },
+   "drop": null,
+   "health": 60.0,
+   "speed": 36.0,
+   "damage": 10.0,
+   "xp": 4,
+   "maps": [
+    "cursed_forest"
+   ],
+   "sprite": {
+    "src": "/wiki/cn/plague_monk_move.png",
+    "frames": 4,
+    "w": 32,
+    "h": 32
+   },
+   "traits": [
+    "trail"
+   ],
+   "inBestiary": true
+  },
+  {
+   "id": "bone_pile",
+   "kind": "enemy",
+   "name": {
+    "tr": "Kemik Yığını",
+    "en": "Bone Pile"
+   },
+   "behavior": "chase",
+   "about": {
+    "tr": "Ölünce her yöne kemik parçaları saçar.",
+    "en": "Scatters bone shards in every direction when it dies."
+   },
+   "tip": {
+    "tr": "Yakın dövüşte öldürünce hemen geri çekil.",
+    "en": "Step back right after killing it up close."
+   },
+   "drop": null,
+   "health": 40.0,
+   "speed": 36.0,
+   "damage": 10.0,
+   "xp": 3,
+   "maps": [
+    "cursed_forest",
+    "castle"
+   ],
+   "sprite": {
+    "src": "/wiki/cn/bone_pile_move.png",
+    "frames": 4,
+    "w": 32,
+    "h": 32
+   },
+   "traits": [
+    "death_bullets"
+   ],
+   "inBestiary": true
+  },
+  {
+   "id": "werewolf",
+   "kind": "enemy",
+   "name": {
+    "tr": "Kurt Adam",
+    "en": "Werewolf"
+   },
+   "behavior": "dash",
+   "about": {
+    "tr": "Atılarak saldırır; yarı canın altında öfkelenip hızlanır.",
+    "en": "Attacks with lunges; becomes enraged and faster below half health."
+   },
+   "tip": {
+    "tr": "Öfkelenmeden önce yüksek hasarla bitir.",
+    "en": "Finish it with high damage before it gets enraged."
+   },
+   "drop": null,
+   "health": 120.0,
+   "speed": 55.0,
+   "damage": 18.0,
+   "xp": 7,
+   "maps": [
+    "cursed_forest",
+    "castle"
+   ],
+   "sprite": {
+    "src": "/wiki/cn/werewolf_move.png",
+    "frames": 4,
+    "w": 40,
+    "h": 40
+   },
+   "traits": [
+    "enrage",
+    "knockback_resist"
+   ],
+   "inBestiary": true
+  },
+  {
+   "id": "weeping_bride",
+   "kind": "enemy",
+   "name": {
+    "tr": "Ağlayan Gelin",
+    "en": "Weeping Bride"
+   },
+   "behavior": "chase",
+   "about": {
+    "tr": "Engellerin içinden geçer; yakınındaysan çığlığı seni yavaşlatır.",
+    "en": "Passes through obstacles; her scream slows you if you are close."
+   },
+   "tip": {
+    "tr": "Ona yaklaşmadan uzaktan öldür.",
+    "en": "Kill her from a distance without getting close."
+   },
+   "drop": null,
+   "health": 50.0,
+   "speed": 42.0,
+   "damage": 10.0,
+   "xp": 4,
+   "maps": [
+    "castle"
+   ],
+   "sprite": {
+    "src": "/wiki/cn/weeping_bride_float.png",
+    "frames": 4,
+    "w": 32,
+    "h": 32
+   },
+   "traits": [
+    "scream",
+    "phase_through"
+   ],
+   "inBestiary": true
+  },
+  {
+   "id": "chained_prisoner",
+   "kind": "enemy",
+   "name": {
+    "tr": "Zincirli Mahkûm",
+    "en": "Chained Prisoner"
+   },
+   "behavior": "chase",
+   "about": {
+    "tr": "Zincirini fırlatıp seni kendine çeker.",
+    "en": "Throws its chain and pulls you toward it."
+   },
+   "tip": {
+    "tr": "Zincir çizgisi belirince çizginin dışına çık.",
+    "en": "Step out of the line when the chain line appears."
+   },
+   "drop": null,
+   "health": 70.0,
+   "speed": 34.0,
+   "damage": 14.0,
+   "xp": 4,
+   "maps": [
+    "castle"
+   ],
+   "sprite": {
+    "src": "/wiki/cn/chained_prisoner_move.png",
+    "frames": 4,
+    "w": 32,
+    "h": 32
+   },
+   "traits": [
+    "hook",
+    "knockback_resist"
+   ],
+   "inBestiary": true
+  },
+  {
+   "id": "bell_ringer",
+   "kind": "enemy",
+   "name": {
+    "tr": "Cenaze Çancısı",
+    "en": "Funeral Bell Ringer"
+   },
+   "behavior": "support",
+   "about": {
+    "tr": "Çanı çaldıkça çevresindeki düşmanları hızlandırır.",
+    "en": "Each ring of its bell speeds up the enemies around it."
+   },
+   "tip": {
+    "tr": "Sürünün arkasında durur; önce onu hedefle.",
+    "en": "Stays behind the swarm; target it first."
+   },
+   "drop": null,
+   "health": 55.0,
+   "speed": 40.0,
+   "damage": 8.0,
+   "xp": 4,
+   "maps": [
+    "castle"
+   ],
+   "sprite": {
+    "src": "/wiki/cn/bell_ringer_move.png",
+    "frames": 4,
+    "w": 32,
+    "h": 32
+   },
+   "traits": [
+    "buff"
+   ],
+   "inBestiary": true
+  },
+  {
+   "id": "crimson_eye",
+   "kind": "enemy",
+   "name": {
+    "tr": "Kızıl Göz",
+    "en": "Crimson Eye"
+   },
+   "behavior": "laser",
+   "about": {
+    "tr": "Uyarı çizgisinin ardından delici bir lazer atar.",
+    "en": "Fires a piercing laser after a warning line."
+   },
+   "tip": {
+    "tr": "Kırmızı çizgiden yana çekil.",
+    "en": "Step aside from the red line."
+   },
+   "drop": null,
+   "health": 30.0,
+   "speed": 45.0,
+   "damage": 6.0,
+   "xp": 4,
+   "maps": [
+    "castle"
+   ],
+   "sprite": {
+    "src": "/wiki/cn/crimson_eye_float.png",
+    "frames": 4,
+    "w": 24,
+    "h": 24
+   },
+   "traits": [],
+   "inBestiary": true
+  },
+  {
+   "id": "soul_eater",
+   "kind": "enemy",
+   "name": {
+    "tr": "Ruh Yiyici",
+    "en": "Soul Eater"
+   },
+   "behavior": "eater",
+   "about": {
+    "tr": "Yerdeki deneyim kristallerini yer ve büyür.",
+    "en": "Eats the experience crystals on the ground and grows."
+   },
+   "tip": {
+    "tr": "Öldürünce yediği bütün kristalleri geri verir.",
+    "en": "Gives back every crystal it ate when you kill it."
+   },
+   "drop": null,
+   "health": 60.0,
+   "speed": 40.0,
+   "damage": 10.0,
+   "xp": 3,
+   "maps": [
+    "castle"
+   ],
+   "sprite": {
+    "src": "/wiki/cn/soul_eater_float.png",
+    "frames": 4,
+    "w": 32,
+    "h": 32
+   },
+   "traits": [],
+   "inBestiary": true
+  },
+  {
+   "id": "blood_cultist",
+   "kind": "enemy",
+   "name": {
+    "tr": "Kan Tarikatçısı",
+    "en": "Blood Cultist"
+   },
+   "behavior": "support",
+   "about": {
+    "tr": "Uzakta durur, çevresindeki düşmanları iyileştirir.",
+    "en": "Keeps its distance and heals the enemies around it."
+   },
+   "tip": {
+    "tr": "Yaşadıkça savaş uzar; ilk o ölmeli.",
+    "en": "The fight drags on while it lives; it should die first."
+   },
+   "drop": null,
+   "health": 45.0,
+   "speed": 40.0,
+   "damage": 8.0,
+   "xp": 4,
+   "maps": [
+    "castle"
+   ],
+   "sprite": {
+    "src": "/wiki/cn/blood_cultist_move.png",
+    "frames": 4,
+    "w": 32,
+    "h": 32
+   },
+   "traits": [
+    "heal_aura"
+   ],
+   "inBestiary": true
+  },
+  {
+   "id": "shadow_twin",
+   "kind": "enemy",
+   "name": {
+    "tr": "Gölge İkizi",
+    "en": "Shadow Twin"
+   },
+   "behavior": "mirror",
+   "about": {
+    "tr": "Hareketlerini ayna gibi taklit eder.",
+    "en": "Mirrors your movements."
+   },
+   "tip": {
+    "tr": "Ters yöne yürüyerek onu kendine çek.",
+    "en": "Walk the opposite way to draw it to you."
+   },
+   "drop": {
+    "tr": "Ölünce Ay Taşı bırakır.",
+    "en": "Drops Moonstone when it dies."
+   },
+   "health": 60.0,
+   "speed": 60.0,
+   "damage": 12.0,
+   "xp": 4,
+   "maps": [
+    "castle"
+   ],
+   "sprite": {
+    "src": "/wiki/cn/shadow_twin_move.png",
+    "frames": 4,
+    "w": 32,
+    "h": 32
+   },
+   "traits": [
+    "drop_moon"
+   ],
+   "inBestiary": true
+  },
+  {
+   "id": "executioner",
+   "kind": "miniboss",
+   "name": {
+    "tr": "Cellat",
+    "en": "Executioner"
+   },
+   "behavior": "executioner",
+   "about": {
+    "tr": "Şatonun cellatı. Uyarılı balta darbesi indirir; yarı canda kalkanlı iskeletler çağırır.",
+    "en": "The castle's executioner. Brings down a telegraphed axe strike; calls shield skeletons at half health."
+   },
+   "tip": {
+    "tr": "Balta çizgisi belirince yana kaç; iskeletler gelmeden hasarı yükle.",
+    "en": "Dodge sideways when the axe line appears; pile on damage before the skeletons arrive."
+   },
+   "drop": {
+    "tr": "Ay Taşı bırakır.",
+    "en": "Drops Moonstone."
+   },
+   "health": 900.0,
+   "speed": 34.0,
+   "damage": 22.0,
+   "xp": 25,
+   "maps": [
+    "castle"
+   ],
+   "sprite": {
+    "src": "/wiki/cn/executioner_move.png",
+    "frames": 4,
+    "w": 48,
+    "h": 48
+   },
+   "traits": [
+    "drop_moon",
+    "knockback_resist"
+   ],
+   "inBestiary": true,
+   "summons": [
+    "shield_skeleton"
+   ]
+  },
+  {
+   "id": "night_lord",
+   "kind": "boss",
+   "name": {
+    "tr": "Kızıl Lord",
+    "en": "Crimson Lord"
+   },
+   "behavior": "boss",
+   "about": {
+    "tr": "Mezarlığın efendisi. Dört fazda mermi yağdırır, kan çemberleri açar.",
+    "en": "Master of the graveyard. Rains projectiles over four phases and opens blood circles."
+   },
+   "tip": {
+    "tr": "Çemberler kızarınca çık; son fazda uyarı parıltısını izle.",
+    "en": "Step out when the circles turn red; watch the warning glow in the last phase."
+   },
+   "drop": {
+    "tr": "Yenince Kan Yakutu ve büyük sandık.",
+    "en": "Drops Blood Rubies and a big chest when defeated."
+   },
+   "health": 2600.0,
+   "speed": 42.0,
+   "damage": 25.0,
+   "xp": 0,
+   "maps": [
+    "graveyard"
+   ],
+   "sprite": {
+    "src": "/wiki/cn/night_lord_move.png",
+    "frames": 4,
+    "w": 64,
+    "h": 64
+   },
+   "traits": [
+    "knockback_resist"
+   ],
+   "inBestiary": true,
+   "phases": [
+    {
+     "at": 1.0,
+     "name": {
+      "tr": "Hüküm",
+      "en": "Judgment"
+     }
+    },
+    {
+     "at": 0.75,
+     "name": {
+      "tr": "Kan Çemberi",
+      "en": "Blood Circle"
+     }
+    },
+    {
+     "at": 0.5,
+     "name": {
+      "tr": "Karanlık",
+      "en": "Darkness"
+     }
+    },
+    {
+     "at": 0.25,
+     "name": {
+      "tr": "Öfke",
+      "en": "Fury"
+     }
+    }
+   ],
+   "summons": [
+    "bat",
+    "wolf"
+   ]
+  },
+  {
+   "id": "root_mother",
+   "kind": "boss",
+   "name": {
+    "tr": "Kök Ana",
+    "en": "Root Mother"
+   },
+   "behavior": "boss",
+   "about": {
+    "tr": "Ormanın kalbi. Kök yaratıkları çağırır, sisi koyulaştırır.",
+    "en": "Heart of the forest. Summons root creatures and thickens the fog."
+   },
+   "tip": {
+    "tr": "Çağırdığı kökleri birikmeden temizle; çemberlerden uzak dur.",
+    "en": "Clear its roots before they pile up; stay away from the circles."
+   },
+   "drop": {
+    "tr": "Yenince Kan Yakutu ve büyük sandık.",
+    "en": "Drops Blood Rubies and a big chest when defeated."
+   },
+   "health": 3000.0,
+   "speed": 26.0,
+   "damage": 28.0,
+   "xp": 0,
+   "maps": [
+    "cursed_forest"
+   ],
+   "sprite": {
+    "src": "/wiki/cn/root_mother_move.png",
+    "frames": 4,
+    "w": 64,
+    "h": 64
+   },
+   "traits": [
+    "knockback_resist"
+   ],
+   "inBestiary": true,
+   "phases": [
+    {
+     "at": 1.0,
+     "name": {
+      "tr": "Uyanış",
+      "en": "Awakening"
+     }
+    },
+    {
+     "at": 0.75,
+     "name": {
+      "tr": "Kök Ağı",
+      "en": "Root Web"
+     }
+    },
+    {
+     "at": 0.5,
+     "name": {
+      "tr": "Sis Örtüsü",
+      "en": "Fog Veil"
+     }
+    },
+    {
+     "at": 0.25,
+     "name": {
+      "tr": "Çürüme Öfkesi",
+      "en": "Rotting Fury"
+     }
+    }
+   ],
+   "summons": [
+    "root_spawn",
+    "wolf"
+   ]
+  },
+  {
+   "id": "blood_countess",
+   "kind": "boss",
+   "name": {
+    "tr": "Kanlı Kontes",
+    "en": "Blood Countess"
+   },
+   "behavior": "boss",
+   "about": {
+    "tr": "Şatonun hanımı. Yarasa bulutuna dönüşüp yanında belirir, kan sinekleri ve tarikatçılar çağırır.",
+    "en": "Mistress of the castle. Turns into a cloud of bats and appears beside you, calling blood flies and cultists."
+   },
+   "tip": {
+    "tr": "Işınlandıktan hemen sonra halka mermisi gelir; çemberlerden uzak dur.",
+    "en": "A ring of bullets follows right after she teleports; stay away from the circles."
+   },
+   "drop": {
+    "tr": "Yenince Kan Yakutu ve büyük sandık.",
+    "en": "Drops Blood Rubies and a big chest when defeated."
+   },
+   "health": 3400.0,
+   "speed": 40.0,
+   "damage": 28.0,
+   "xp": 0,
+   "maps": [
+    "castle"
+   ],
+   "sprite": {
+    "src": "/wiki/cn/blood_countess_move.png",
+    "frames": 4,
+    "w": 64,
+    "h": 64
+   },
+   "traits": [
+    "knockback_resist"
+   ],
+   "inBestiary": true,
+   "phases": [
+    {
+     "at": 1.0,
+     "name": {
+      "tr": "Kan Daveti",
+      "en": "Blood Invitation"
+     }
+    },
+    {
+     "at": 0.75,
+     "name": {
+      "tr": "Yarasa Bulutu",
+      "en": "Bat Cloud"
+     }
+    },
+    {
+     "at": 0.5,
+     "name": {
+      "tr": "Kan Gölü",
+      "en": "Blood Lake"
+     }
+    },
+    {
+     "at": 0.25,
+     "name": {
+      "tr": "Ebedi Açlık",
+      "en": "Eternal Hunger"
+     }
+    }
+   ],
+   "summons": [
+    "blood_cultist",
+    "blood_fly",
+    "werewolf"
+   ]
+  },
+  {
+   "id": "blood_slime_small",
+   "kind": "enemy",
+   "name": {
+    "tr": "Küçük Kan Balçığı",
+    "en": "Small Blood Slime"
+   },
+   "behavior": "chase",
+   "about": null,
+   "tip": null,
+   "drop": null,
+   "health": 12.0,
+   "speed": 62.0,
+   "damage": 6.0,
+   "xp": 1,
+   "maps": [],
+   "sprite": {
+    "src": "/wiki/cn/blood_slime_move.png",
+    "frames": 4,
+    "w": 24,
+    "h": 24
+   },
+   "traits": [],
+   "inBestiary": false,
+   "parent": "blood_slime"
+  }
+ ],
+ "characters": [
+  {
+   "id": "watchman",
+   "name": {
+    "tr": "Nöbetçi",
+    "en": "Watchman"
+   },
+   "desc": {
+    "tr": "Dengeli. Büyülü Tılsım ile başlar.",
+    "en": "Balanced. Starts with the Magic Talisman."
+   },
+   "weapon": "talisman",
+   "stats": {
+    "max_health": 100.0,
+    "move_speed": 130.0
+   },
+   "ability": {
+    "name": {
+     "tr": "Kararlı Nöbet",
+     "en": "Steady Watch"
+    },
+    "desc": {
+     "tr": "Yarım saniye kıpırdamazsan hasarın +%15 artar.",
+     "en": "Stand still for half a second to gain +15% damage."
+    }
+   },
+   "unlock": {
+    "currency": "free",
+    "amount": 0
+   },
+   "portrait": {
+    "src": "/wiki/cn/portrait_watchman.png",
+    "frames": 1,
+    "w": 64,
+    "h": 64
+   },
+   "sprite": {
+    "src": "/wiki/cn/player_idle.png",
+    "frames": 4,
+    "w": 32,
+    "h": 32
+   },
+   "costumes": [
+    {
+     "id": "watchman_crimson",
+     "name": {
+      "tr": "Kızıl Nöbetçi",
+      "en": "Crimson Watchman"
+     }
+    },
+    {
+     "id": "watchman_shadow",
+     "name": {
+      "tr": "Gölge Nöbetçi",
+      "en": "Shadow Watchman"
+     }
+    },
+    {
+     "id": "watchman_moonlight",
+     "name": {
+      "tr": "Ay Işığı Nöbetçisi",
+      "en": "Moonlight Watchman"
+     }
+    }
+   ]
+  },
+  {
+   "id": "priestess",
+   "name": {
+    "tr": "Rahibe",
+    "en": "Priestess"
+   },
+   "desc": {
+    "tr": "Dayanıklı. Kutsal Buhurdan ile başlar, saniyede 0,5 can yeniler.",
+    "en": "Durable. Starts with the Holy Censer and regenerates 0.5 health per second."
+   },
+   "weapon": "censer",
+   "stats": {
+    "max_health": 130.0,
+    "move_speed": 118.0,
+    "regen": 0.5
+   },
+   "ability": {
+    "name": {
+     "tr": "Kutsama",
+     "en": "Blessing"
+    },
+    "desc": {
+     "tr": "Her seviye atlayışta 12 can yenilersin.",
+     "en": "Heal 12 health every time you level up."
+    }
+   },
+   "unlock": {
+    "currency": "moon",
+    "amount": 150
+   },
+   "portrait": {
+    "src": "/wiki/cn/portrait_priestess.png",
+    "frames": 1,
+    "w": 64,
+    "h": 64
+   },
+   "sprite": {
+    "src": "/wiki/cn/priestess_idle.png",
+    "frames": 4,
+    "w": 32,
+    "h": 32
+   },
+   "costumes": [
+    {
+     "id": "priestess_moon",
+     "name": {
+      "tr": "Ay Rahibesi",
+      "en": "Moon Priestess"
+     }
+    },
+    {
+     "id": "priestess_blood",
+     "name": {
+      "tr": "Kan Rahibesi",
+      "en": "Blood Priestess"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hunter",
+   "name": {
+    "tr": "Avcı",
+    "en": "Hunter"
+   },
+   "desc": {
+    "tr": "Çevik. Ay Orağı ile başlar, daha hızlı ama daha kırılgan.",
+    "en": "Agile. Starts with the Moon Sickle; faster but more fragile."
+   },
+   "weapon": "sickle",
+   "stats": {
+    "max_health": 85.0,
+    "move_speed": 150.0
+   },
+   "ability": {
+    "name": {
+     "tr": "Av Telaşı",
+     "en": "Hunting Rush"
+    },
+    "desc": {
+     "tr": "Her öldürme 2 sn boyunca hareket hızını +%12 artırır.",
+     "en": "Each kill raises movement speed by +12% for 2 sec."
+    }
+   },
+   "unlock": {
+    "currency": "moon",
+    "amount": 250
+   },
+   "portrait": {
+    "src": "/wiki/cn/portrait_hunter.png",
+    "frames": 1,
+    "w": 64,
+    "h": 64
+   },
+   "sprite": {
+    "src": "/wiki/cn/hunter_idle.png",
+    "frames": 4,
+    "w": 32,
+    "h": 32
+   },
+   "costumes": [
+    {
+     "id": "hunter_emerald",
+     "name": {
+      "tr": "Zümrüt Avcı",
+      "en": "Emerald Hunter"
+     }
+    },
+    {
+     "id": "hunter_frost",
+     "name": {
+      "tr": "Kar Avcısı",
+      "en": "Snow Hunter"
+     }
+    }
+   ]
+  },
+  {
+   "id": "vampire",
+   "name": {
+    "tr": "Vampir",
+    "en": "Vampire"
+   },
+   "desc": {
+    "tr": "Sürdürülebilir saldırı. Gölge Hançeri ile başlar; başlangıç canı düşük.",
+    "en": "Sustained offense. Starts with the Shadow Dagger; low starting health."
+   },
+   "weapon": "dagger",
+   "stats": {
+    "max_health": 75.0,
+    "move_speed": 135.0
+   },
+   "ability": {
+    "name": {
+     "tr": "Kan Emme",
+     "en": "Bloodsucking"
+    },
+    "desc": {
+     "tr": "Verdiğin hasarın %3'ü kadar can çalarsın (saniyede en çok 4).",
+     "en": "Steal health equal to 3% of the damage you deal (at most 4 per second)."
+    }
+   },
+   "unlock": {
+    "currency": "ruby",
+    "amount": 30
+   },
+   "portrait": {
+    "src": "/wiki/cn/portrait_vampire.png",
+    "frames": 1,
+    "w": 64,
+    "h": 64
+   },
+   "sprite": {
+    "src": "/wiki/cn/vampire_idle.png",
+    "frames": 4,
+    "w": 32,
+    "h": 32
+   },
+   "costumes": [
+    {
+     "id": "vampire_noble",
+     "name": {
+      "tr": "Soylu Vampir",
+      "en": "Noble Vampire"
+     }
+    },
+    {
+     "id": "vampire_gold",
+     "name": {
+      "tr": "Altın Vampir",
+      "en": "Golden Vampire"
+     }
+    }
+   ]
+  },
+  {
+   "id": "knight",
+   "name": {
+    "tr": "Şövalye",
+    "en": "Knight"
+   },
+   "desc": {
+    "tr": "Savunma. Mezar Çanı ile başlar; zırhlı ama saldırıları yavaş.",
+    "en": "Defense. Starts with the Grave Bell; armored but attacks slowly."
+   },
+   "weapon": "bell",
+   "stats": {
+    "max_health": 120.0,
+    "move_speed": 115.0,
+    "armor": 1.0,
+    "cooldown_mult": 1.12
+   },
+   "ability": {
+    "name": {
+     "tr": "Kalkan Duruşu",
+     "en": "Shield Stance"
+    },
+    "desc": {
+     "tr": "Her 10 sn'de bir kalkan kazanır, sonraki darbenin yarısını engellersin.",
+     "en": "Gain a shield every 10 sec that blocks half of the next hit."
+    }
+   },
+   "unlock": {
+    "currency": "moon",
+    "amount": 400
+   },
+   "portrait": {
+    "src": "/wiki/cn/portrait_knight.png",
+    "frames": 1,
+    "w": 64,
+    "h": 64
+   },
+   "sprite": {
+    "src": "/wiki/cn/knight_idle.png",
+    "frames": 4,
+    "w": 32,
+    "h": 32
+   },
+   "costumes": [
+    {
+     "id": "knight_black",
+     "name": {
+      "tr": "Kara Şövalye",
+      "en": "Black Knight"
+     }
+    },
+    {
+     "id": "knight_dawn",
+     "name": {
+      "tr": "Şafak Şövalyesi",
+      "en": "Dawn Knight"
+     }
+    }
+   ]
+  },
+  {
+   "id": "gravedigger",
+   "name": {
+    "tr": "Mezarcı",
+    "en": "Gravedigger"
+   },
+   "desc": {
+    "tr": "Sağlam. Mezarcı Küreği ile başlar; yavaş ama dayanıklı.",
+    "en": "Sturdy. Starts with the Gravedigger's Shovel; slow but tough."
+   },
+   "weapon": "shovel",
+   "stats": {
+    "max_health": 120.0,
+    "move_speed": 118.0,
+    "armor": 1.0
+   },
+   "ability": {
+    "name": {
+     "tr": "Mezar Hırsızı",
+     "en": "Grave Robber"
+    },
+    "desc": {
+     "tr": "Öldürdüğün düşmanların %8'i fazladan bir deneyim kristali düşürür.",
+     "en": "8% of the enemies you kill drop an extra experience crystal."
+    }
+   },
+   "unlock": {
+    "currency": "moon",
+    "amount": 300
+   },
+   "portrait": {
+    "src": "/wiki/cn/portrait_gravedigger.png",
+    "frames": 1,
+    "w": 64,
+    "h": 64
+   },
+   "sprite": {
+    "src": "/wiki/cn/gravedigger_idle.png",
+    "frames": 4,
+    "w": 32,
+    "h": 32
+   },
+   "costumes": []
+  },
+  {
+   "id": "alchemist",
+   "name": {
+    "tr": "Simyacı",
+    "en": "Alchemist"
+   },
+   "desc": {
+    "tr": "Destek. Kutsal Su Şişesi ile başlar.",
+    "en": "Support. Starts with the Holy Water Flask."
+   },
+   "weapon": "holy_water",
+   "stats": {
+    "max_health": 95.0,
+    "move_speed": 128.0
+   },
+   "ability": {
+    "name": {
+     "tr": "İksir Ustası",
+     "en": "Potion Master"
+    },
+    "desc": {
+     "tr": "Can iksirleri iki kat iyileştirir, hız ve kalkan güçlendirmeleri %50 uzun sürer.",
+     "en": "Health potions heal twice as much; speed and shield power-ups last 50% longer."
+    }
+   },
+   "unlock": {
+    "currency": "moon",
+    "amount": 350
+   },
+   "portrait": {
+    "src": "/wiki/cn/portrait_alchemist.png",
+    "frames": 1,
+    "w": 64,
+    "h": 64
+   },
+   "sprite": {
+    "src": "/wiki/cn/alchemist_idle.png",
+    "frames": 4,
+    "w": 32,
+    "h": 32
+   },
+   "costumes": []
+  },
+  {
+   "id": "lamplighter",
+   "name": {
+    "tr": "Kandil Bekçisi",
+    "en": "Lamplighter"
+   },
+   "desc": {
+    "tr": "Kontrol. Kandil ile başlar.",
+    "en": "Control. Starts with the Lantern."
+   },
+   "weapon": "lantern",
+   "stats": {
+    "max_health": 100.0,
+    "move_speed": 125.0
+   },
+   "ability": {
+    "name": {
+     "tr": "Kutsal Işık",
+     "en": "Holy Light"
+    },
+    "desc": {
+     "tr": "Çevrendeki düşmanlar (70 px) %15 yavaşlar.",
+     "en": "Enemies close to you (70 px) are 15% slower."
+    }
+   },
+   "unlock": {
+    "currency": "moon",
+    "amount": 350
+   },
+   "portrait": {
+    "src": "/wiki/cn/portrait_lamplighter.png",
+    "frames": 1,
+    "w": 64,
+    "h": 64
+   },
+   "sprite": {
+    "src": "/wiki/cn/lamplighter_idle.png",
+    "frames": 4,
+    "w": 32,
+    "h": 32
+   },
+   "costumes": []
+  },
+  {
+   "id": "fiddler",
+   "name": {
+    "tr": "Gezgin Kemancı",
+    "en": "Wandering Fiddler"
+   },
+   "desc": {
+    "tr": "Ritim. Lanetli Keman ile başlar.",
+    "en": "Rhythm. Starts with the Cursed Violin."
+   },
+   "weapon": "cursed_violin",
+   "stats": {
+    "max_health": 90.0,
+    "move_speed": 135.0
+   },
+   "ability": {
+    "name": {
+     "tr": "Crescendo",
+     "en": "Crescendo"
+    },
+    "desc": {
+     "tr": "Her 10 sn'de bir, 3 sn boyunca saldırı hızın +%30 artar.",
+     "en": "Every 10 s, your attack speed rises by 30% for 3 s."
+    }
+   },
+   "unlock": {
+    "currency": "moon",
+    "amount": 400
+   },
+   "portrait": {
+    "src": "/wiki/cn/portrait_fiddler.png",
+    "frames": 1,
+    "w": 64,
+    "h": 64
+   },
+   "sprite": {
+    "src": "/wiki/cn/fiddler_idle.png",
+    "frames": 4,
+    "w": 32,
+    "h": 32
+   },
+   "costumes": []
+  },
+  {
+   "id": "seer",
+   "name": {
+    "tr": "Kahin",
+    "en": "Seer"
+   },
+   "desc": {
+    "tr": "Seçici. Tarot Destesi ile başlar.",
+    "en": "Selective. Starts with the Tarot Deck."
+   },
+   "weapon": "tarot",
+   "stats": {
+    "max_health": 85.0,
+    "move_speed": 130.0
+   },
+   "ability": {
+    "name": {
+     "tr": "Önsezi",
+     "en": "Foresight"
+    },
+    "desc": {
+     "tr": "Her seviye atlayışta bir bedava kart yenileme hakkı kazanırsın.",
+     "en": "Every level up gives you one free card reroll."
+    }
+   },
+   "unlock": {
+    "currency": "moon",
+    "amount": 450
+   },
+   "portrait": {
+    "src": "/wiki/cn/portrait_seer.png",
+    "frames": 1,
+    "w": 64,
+    "h": 64
+   },
+   "sprite": {
+    "src": "/wiki/cn/seer_idle.png",
+    "frames": 4,
+    "w": 32,
+    "h": 32
+   },
+   "costumes": []
+  },
+  {
+   "id": "inquisitor",
+   "name": {
+    "tr": "Engizitör",
+    "en": "Inquisitor"
+   },
+   "desc": {
+    "tr": "Avcı. Arbalet ile başlar.",
+    "en": "Hunter. Starts with the Crossbow."
+   },
+   "weapon": "crossbow",
+   "stats": {
+    "max_health": 105.0,
+    "move_speed": 122.0
+   },
+   "ability": {
+    "name": {
+     "tr": "Yargı",
+     "en": "Judgement"
+    },
+    "desc": {
+     "tr": "Elit ve boss düşmanlara hasarın +%25 artar.",
+     "en": "Your damage to elite and boss enemies is increased by 25%."
+    }
+   },
+   "unlock": {
+    "currency": "moon",
+    "amount": 500
+   },
+   "portrait": {
+    "src": "/wiki/cn/portrait_inquisitor.png",
+    "frames": 1,
+    "w": 64,
+    "h": 64
+   },
+   "sprite": {
+    "src": "/wiki/cn/inquisitor_idle.png",
+    "frames": 4,
+    "w": 32,
+    "h": 32
+   },
+   "costumes": []
+  },
+  {
+   "id": "lycan",
+   "name": {
+    "tr": "Yarı Kurt",
+    "en": "Lycan"
+   },
+   "desc": {
+    "tr": "Vahşi. Kurt Pençesi ile başlar.",
+    "en": "Feral. Starts with the Wolf Claw."
+   },
+   "weapon": "wolf_claw",
+   "stats": {
+    "max_health": 110.0,
+    "move_speed": 140.0
+   },
+   "ability": {
+    "name": {
+     "tr": "Canavar Uyanışı",
+     "en": "Beast Awakens"
+    },
+    "desc": {
+     "tr": "Canın %40'ın altına düşünce 6 sn boyunca hız ve hasar +%30 (60 sn'de bir).",
+     "en": "When your health drops below 40%, gain +30% speed and damage for 6 s (once every 60 s)."
+    }
+   },
+   "unlock": {
+    "currency": "ruby",
+    "amount": 25
+   },
+   "portrait": {
+    "src": "/wiki/cn/portrait_lycan.png",
+    "frames": 1,
+    "w": 64,
+    "h": 64
+   },
+   "sprite": {
+    "src": "/wiki/cn/lycan_idle.png",
+    "frames": 4,
+    "w": 32,
+    "h": 32
+   },
+   "costumes": []
+  },
+  {
+   "id": "gunslinger",
+   "name": {
+    "tr": "Gümüş Silahşor",
+    "en": "Silver Gunslinger"
+   },
+   "desc": {
+    "tr": "Keskin nişancı. Gümüş Tabanca ile başlar.",
+    "en": "Sharpshooter. Starts with the Silver Pistol."
+   },
+   "weapon": "silver_pistol",
+   "stats": {
+    "max_health": 90.0,
+    "move_speed": 135.0
+   },
+   "ability": {
+    "name": {
+     "tr": "Altıncı Kurşun",
+     "en": "Sixth Bullet"
+    },
+    "desc": {
+     "tr": "Mermi atan silahlarda her 6. mermi iki kat hasar verir.",
+     "en": "With shooting weapons, every 6th projectile deals double damage."
+    }
+   },
+   "unlock": {
+    "currency": "ruby",
+    "amount": 30
+   },
+   "portrait": {
+    "src": "/wiki/cn/portrait_gunslinger.png",
+    "frames": 1,
+    "w": 64,
+    "h": 64
+   },
+   "sprite": {
+    "src": "/wiki/cn/gunslinger_idle.png",
+    "frames": 4,
+    "w": 32,
+    "h": 32
+   },
+   "costumes": []
+  },
+  {
+   "id": "medium",
+   "name": {
+    "tr": "Medyum",
+    "en": "Medium"
+   },
+   "desc": {
+    "tr": "Ruh çağırıcı. Kan Kırbacı ile başlar.",
+    "en": "Spirit caller. Starts with the Blood Whip."
+   },
+   "weapon": "blood_whip",
+   "stats": {
+    "max_health": 90.0,
+    "move_speed": 128.0
+   },
+   "ability": {
+    "name": {
+     "tr": "Ruh Çağrısı",
+     "en": "Spirit Call"
+    },
+    "desc": {
+     "tr": "Öldürdüğün düşmanların %5'i 4 sn boyunca senin için savaşan bir ruha dönüşür.",
+     "en": "5% of the enemies you kill become a spirit that fights for you for 4 s."
+    }
+   },
+   "unlock": {
+    "currency": "ruby",
+    "amount": 30
+   },
+   "portrait": {
+    "src": "/wiki/cn/portrait_medium.png",
+    "frames": 1,
+    "w": 64,
+    "h": 64
+   },
+   "sprite": {
+    "src": "/wiki/cn/medium_idle.png",
+    "frames": 4,
+    "w": 32,
+    "h": 32
+   },
+   "costumes": []
+  },
+  {
+   "id": "bone_whisperer",
+   "name": {
+    "tr": "Kemik Fısıldayan",
+    "en": "Bone Whisperer"
+   },
+   "desc": {
+    "tr": "Ordu kurucu. Kemik Bumerang ile başlar.",
+    "en": "Army builder. Starts with the Bone Boomerang."
+   },
+   "weapon": "bone_boomerang",
+   "stats": {
+    "max_health": 95.0,
+    "move_speed": 126.0
+   },
+   "ability": {
+    "name": {
+     "tr": "Kemik Ordusu",
+     "en": "Bone Army"
+    },
+    "desc": {
+     "tr": "Her 25 öldürmede yanında savaşan bir iskelet belirir (en çok 3).",
+     "en": "Every 25 kills, a skeleton appears to fight beside you (up to 3)."
+    }
+   },
+   "unlock": {
+    "currency": "ruby",
+    "amount": 35
+   },
+   "portrait": {
+    "src": "/wiki/cn/portrait_bone_whisperer.png",
+    "frames": 1,
+    "w": 64,
+    "h": 64
+   },
+   "sprite": {
+    "src": "/wiki/cn/bone_whisperer_idle.png",
+    "frames": 4,
+    "w": 32,
+    "h": 32
+   },
+   "costumes": []
+  }
+ ],
+ "weapons": [
+  {
+   "id": "talisman",
+   "name": {
+    "tr": "Büyülü Tılsım",
+    "en": "Magic Talisman"
+   },
+   "desc": {
+    "tr": "En yakın düşmana mermi atar.",
+    "en": "Fires a projectile at the nearest enemy."
+   },
+   "class": "projectile",
+   "evolution": false,
+   "from": null,
+   "evolvesTo": "blood_orb",
+   "needsPassive": "damage",
+   "base": {
+    "damage": 10.0,
+    "cooldown": 0.8,
+    "range": 200.0,
+    "speed": 380.0,
+    "count": 1,
+    "pierce": 0
+   },
+   "levels": [
+    {
+     "level": 2,
+     "bonus": {
+      "damage": 4.0
+     }
+    },
+    {
+     "level": 3,
+     "bonus": {
+      "count": 1
+     }
+    },
+    {
+     "level": 4,
+     "bonus": {
+      "cooldown": -0.12
+     }
+    },
+    {
+     "level": 5,
+     "bonus": {
+      "pierce": 1
+     }
+    },
+    {
+     "level": 6,
+     "bonus": {
+      "damage": 6.0,
+      "count": 1
+     }
+    }
+   ],
+   "icon": {
+    "src": "/wiki/cn/icon_w_talisman.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   },
+   "starterOf": "watchman"
+  },
+  {
+   "id": "sickle",
+   "name": {
+    "tr": "Ay Orağı",
+    "en": "Moon Sickle"
+   },
+   "desc": {
+    "tr": "Önündeki yayda geniş bir savuruş yapar, düşmanları iter.",
+    "en": "Swings in a wide arc in front of you, knocking enemies back."
+   },
+   "class": "melee",
+   "evolution": false,
+   "from": null,
+   "evolvesTo": "death_harvest",
+   "needsPassive": "move",
+   "base": {
+    "damage": 18.0,
+    "cooldown": 1.1,
+    "range": 72.0,
+    "arc": 2.4,
+    "knockback": 220.0
+   },
+   "levels": [
+    {
+     "level": 2,
+     "bonus": {
+      "damage": 6.0
+     }
+    },
+    {
+     "level": 3,
+     "bonus": {
+      "range": 14.0
+     }
+    },
+    {
+     "level": 4,
+     "bonus": {
+      "cooldown": -0.15
+     }
+    },
+    {
+     "level": 5,
+     "bonus": {
+      "arc": 0.9
+     }
+    },
+    {
+     "level": 6,
+     "bonus": {
+      "damage": 10.0,
+      "range": 12.0
+     }
+    }
+   ],
+   "icon": {
+    "src": "/wiki/cn/icon_w_sickle.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   },
+   "starterOf": "hunter"
+  },
+  {
+   "id": "censer",
+   "name": {
+    "tr": "Kutsal Buhurdan",
+    "en": "Holy Censer"
+   },
+   "desc": {
+    "tr": "Çevrendeki tüm düşmanlara sürekli hasar verir.",
+    "en": "Constantly damages every enemy around you."
+   },
+   "class": "aura",
+   "evolution": false,
+   "from": null,
+   "evolvesTo": "divine_flame",
+   "needsPassive": "regen",
+   "base": {
+    "damage": 4.0,
+    "cooldown": 0.5,
+    "range": 64.0,
+    "aoe": true
+   },
+   "levels": [
+    {
+     "level": 2,
+     "bonus": {
+      "range": 12.0
+     }
+    },
+    {
+     "level": 3,
+     "bonus": {
+      "damage": 2.0
+     }
+    },
+    {
+     "level": 4,
+     "bonus": {
+      "range": 12.0
+     }
+    },
+    {
+     "level": 5,
+     "bonus": {
+      "cooldown": -0.08
+     }
+    },
+    {
+     "level": 6,
+     "bonus": {
+      "damage": 3.0,
+      "range": 14.0
+     }
+    }
+   ],
+   "icon": {
+    "src": "/wiki/cn/icon_w_censer.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   },
+   "starterOf": "priestess"
+  },
+  {
+   "id": "spear",
+   "name": {
+    "tr": "Kan Mızrağı",
+    "en": "Blood Spear"
+   },
+   "desc": {
+    "tr": "Düz bir hatta uçar, yolundaki düşmanları deler.",
+    "en": "Flies in a straight line, piercing enemies in its path."
+   },
+   "class": "projectile",
+   "evolution": false,
+   "from": null,
+   "evolvesTo": "crimson_piercer",
+   "needsPassive": "area",
+   "base": {
+    "damage": 16.0,
+    "cooldown": 1.3,
+    "range": 240.0,
+    "speed": 520.0,
+    "count": 1,
+    "pierce": 3
+   },
+   "levels": [
+    {
+     "level": 2,
+     "bonus": {
+      "damage": 6.0
+     }
+    },
+    {
+     "level": 3,
+     "bonus": {
+      "pierce": 2
+     }
+    },
+    {
+     "level": 4,
+     "bonus": {
+      "cooldown": -0.2
+     }
+    },
+    {
+     "level": 5,
+     "bonus": {
+      "count": 1
+     }
+    },
+    {
+     "level": 6,
+     "bonus": {
+      "damage": 10.0,
+      "pierce": 3
+     }
+    }
+   ],
+   "icon": {
+    "src": "/wiki/cn/icon_w_spear.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   },
+   "starterOf": null
+  },
+  {
+   "id": "chain",
+   "name": {
+    "tr": "Ruh Zinciri",
+    "en": "Spirit Chain"
+   },
+   "desc": {
+    "tr": "İlk hedefe çarpar, ardından yakındaki düşmanlara sıçrar.",
+    "en": "Hits the first target, then bounces to nearby enemies."
+   },
+   "class": "chain",
+   "evolution": false,
+   "from": null,
+   "evolvesTo": "endless_chain",
+   "needsPassive": "attack_speed",
+   "base": {
+    "damage": 9.0,
+    "cooldown": 1.2,
+    "range": 190.0,
+    "chains": 2,
+    "jump": 90.0
+   },
+   "levels": [
+    {
+     "level": 2,
+     "bonus": {
+      "damage": 3.0
+     }
+    },
+    {
+     "level": 3,
+     "bonus": {
+      "chains": 1
+     }
+    },
+    {
+     "level": 4,
+     "bonus": {
+      "cooldown": -0.15
+     }
+    },
+    {
+     "level": 5,
+     "bonus": {
+      "jump": 20.0,
+      "chains": 1
+     }
+    },
+    {
+     "level": 6,
+     "bonus": {
+      "damage": 5.0,
+      "chains": 1
+     }
+    }
+   ],
+   "icon": {
+    "src": "/wiki/cn/icon_w_chain.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   },
+   "starterOf": null
+  },
+  {
+   "id": "bell",
+   "name": {
+    "tr": "Mezar Çanı",
+    "en": "Grave Bell"
+   },
+   "desc": {
+    "tr": "Aralıklarla çalar; dairesel şok dalgası düşmanları iter.",
+    "en": "Tolls at intervals; a circular shockwave knocks enemies back."
+   },
+   "class": "shockwave",
+   "evolution": false,
+   "from": null,
+   "evolvesTo": null,
+   "needsPassive": null,
+   "base": {
+    "damage": 12.0,
+    "cooldown": 2.6,
+    "range": 100.0,
+    "knockback": 320.0,
+    "aoe": true
+   },
+   "levels": [
+    {
+     "level": 2,
+     "bonus": {
+      "damage": 4.0
+     }
+    },
+    {
+     "level": 3,
+     "bonus": {
+      "range": 14.0
+     }
+    },
+    {
+     "level": 4,
+     "bonus": {
+      "cooldown": -0.3
+     }
+    },
+    {
+     "level": 5,
+     "bonus": {
+      "damage": 5.0,
+      "knockback": 60.0
+     }
+    },
+    {
+     "level": 6,
+     "bonus": {
+      "range": 16.0,
+      "damage": 6.0
+     }
+    }
+   ],
+   "icon": {
+    "src": "/wiki/cn/icon_w_bell.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   },
+   "starterOf": "knight"
+  },
+  {
+   "id": "dagger",
+   "name": {
+    "tr": "Gölge Hançeri",
+    "en": "Shadow Dagger"
+   },
+   "desc": {
+    "tr": "En yakın birkaç hedefe kısa aralıklarla hızlı hançerler atar.",
+    "en": "Rapidly throws daggers at the nearest few targets."
+   },
+   "class": "burst",
+   "evolution": false,
+   "from": null,
+   "evolvesTo": null,
+   "needsPassive": null,
+   "base": {
+    "damage": 6.0,
+    "cooldown": 1.0,
+    "range": 170.0,
+    "speed": 560.0,
+    "count": 3,
+    "pierce": 0
+   },
+   "levels": [
+    {
+     "level": 2,
+     "bonus": {
+      "damage": 2.0
+     }
+    },
+    {
+     "level": 3,
+     "bonus": {
+      "count": 1
+     }
+    },
+    {
+     "level": 4,
+     "bonus": {
+      "cooldown": -0.15
+     }
+    },
+    {
+     "level": 5,
+     "bonus": {
+      "count": 1
+     }
+    },
+    {
+     "level": 6,
+     "bonus": {
+      "damage": 4.0,
+      "count": 1
+     }
+    }
+   ],
+   "icon": {
+    "src": "/wiki/cn/icon_w_dagger.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   },
+   "starterOf": "vampire"
+  },
+  {
+   "id": "moon_burst",
+   "name": {
+    "tr": "Ay Patlaması",
+    "en": "Moon Burst"
+   },
+   "desc": {
+    "tr": "Düşmanların altına ay işareti bırakır; kısa süre sonra patlar.",
+    "en": "Leaves a moon mark under enemies that explodes shortly after."
+   },
+   "class": "mark",
+   "evolution": false,
+   "from": null,
+   "evolvesTo": null,
+   "needsPassive": null,
+   "base": {
+    "damage": 26.0,
+    "cooldown": 2.2,
+    "range": 210.0,
+    "explode": 44.0,
+    "count": 1,
+    "delay": 0.8,
+    "aoe": true
+   },
+   "levels": [
+    {
+     "level": 2,
+     "bonus": {
+      "damage": 8.0
+     }
+    },
+    {
+     "level": 3,
+     "bonus": {
+      "count": 1
+     }
+    },
+    {
+     "level": 4,
+     "bonus": {
+      "explode": 10.0
+     }
+    },
+    {
+     "level": 5,
+     "bonus": {
+      "cooldown": -0.3
+     }
+    },
+    {
+     "level": 6,
+     "bonus": {
+      "damage": 12.0,
+      "count": 1
+     }
+    }
+   ],
+   "icon": {
+    "src": "/wiki/cn/icon_w_moon_burst.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   },
+   "starterOf": null
+  },
+  {
+   "id": "blood_orb",
+   "name": {
+    "tr": "Kan Küresi",
+    "en": "Blood Orb"
+   },
+   "desc": {
+    "tr": "Kızıl küreler hedefe çarpınca patlar ve çevresine hasar verir.",
+    "en": "Crimson orbs explode on impact and damage everything around."
+   },
+   "class": "projectile",
+   "evolution": true,
+   "from": "talisman",
+   "evolvesTo": null,
+   "needsPassive": null,
+   "base": {
+    "damage": 22.0,
+    "cooldown": 0.6,
+    "range": 220.0,
+    "speed": 400.0,
+    "count": 2,
+    "pierce": 0,
+    "explode": 46.0,
+    "explode_mult": 0.5
+   },
+   "levels": [],
+   "icon": {
+    "src": "/wiki/cn/icon_w_blood_orb.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   },
+   "starterOf": null
+  },
+  {
+   "id": "death_harvest",
+   "name": {
+    "tr": "Ölüm Hasadı",
+    "en": "Death Harvest"
+   },
+   "desc": {
+    "tr": "Daha geniş bir yayda art arda iki kez biçer.",
+    "en": "Reaps twice in a row in a wider arc."
+   },
+   "class": "melee",
+   "evolution": true,
+   "from": "sickle",
+   "evolvesTo": null,
+   "needsPassive": null,
+   "base": {
+    "damage": 40.0,
+    "cooldown": 0.9,
+    "range": 100.0,
+    "arc": 3.6,
+    "knockback": 260.0,
+    "swings": 2
+   },
+   "levels": [],
+   "icon": {
+    "src": "/wiki/cn/icon_w_death_harvest.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   },
+   "starterOf": null
+  },
+  {
+   "id": "divine_flame",
+   "name": {
+    "tr": "İlahi Alev",
+    "en": "Divine Flame"
+   },
+   "desc": {
+    "tr": "Kutsal alan büyür; içindeki düşmanları yakar.",
+    "en": "The holy area grows and burns the enemies inside."
+   },
+   "class": "aura",
+   "evolution": true,
+   "from": "censer",
+   "evolvesTo": null,
+   "needsPassive": null,
+   "base": {
+    "damage": 9.0,
+    "cooldown": 0.45,
+    "range": 120.0,
+    "burn": 8.0,
+    "burn_time": 2.0,
+    "aoe": true
+   },
+   "levels": [],
+   "icon": {
+    "src": "/wiki/cn/icon_w_divine_flame.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   },
+   "starterOf": null
+  },
+  {
+   "id": "crimson_piercer",
+   "name": {
+    "tr": "Kızıl Delici",
+    "en": "Crimson Piercer"
+   },
+   "desc": {
+    "tr": "Üç kızıl mızrak her şeyi deler geçer.",
+    "en": "Three crimson spears pierce through everything."
+   },
+   "class": "projectile",
+   "evolution": true,
+   "from": "spear",
+   "evolvesTo": null,
+   "needsPassive": null,
+   "base": {
+    "damage": 30.0,
+    "cooldown": 1.0,
+    "range": 280.0,
+    "speed": 600.0,
+    "count": 3,
+    "pierce": 99
+   },
+   "levels": [],
+   "icon": {
+    "src": "/wiki/cn/icon_w_crimson_piercer.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   },
+   "starterOf": null
+  },
+  {
+   "id": "endless_chain",
+   "name": {
+    "tr": "Sonsuz Zincir",
+    "en": "Endless Chain"
+   },
+   "desc": {
+    "tr": "Zincir çok daha fazla düşmana sıçrar, hiç zayıflamaz.",
+    "en": "The chain bounces to far more enemies and never weakens."
+   },
+   "class": "chain",
+   "evolution": true,
+   "from": "chain",
+   "evolvesTo": null,
+   "needsPassive": null,
+   "base": {
+    "damage": 18.0,
+    "cooldown": 0.8,
+    "range": 220.0,
+    "chains": 9,
+    "jump": 130.0,
+    "count": 2
+   },
+   "levels": [],
+   "icon": {
+    "src": "/wiki/cn/icon_w_endless_chain.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   },
+   "starterOf": null
+  },
+  {
+   "id": "shovel",
+   "name": {
+    "tr": "Mezarcı Küreği",
+    "en": "Gravedigger's Shovel"
+   },
+   "desc": {
+    "tr": "Yerde ilerleyen bir toprak dalgası yollar; yolundaki herkesi vurur.",
+    "en": "Sends a wave of earth along the ground, hitting everything in its path."
+   },
+   "class": "wave",
+   "evolution": false,
+   "from": null,
+   "evolvesTo": "earth_splitter",
+   "needsPassive": "armor",
+   "base": {
+    "damage": 16.0,
+    "cooldown": 1.5,
+    "range": 190.0,
+    "width": 26.0
+   },
+   "levels": [
+    {
+     "level": 2,
+     "bonus": {
+      "damage": 5.0
+     }
+    },
+    {
+     "level": 3,
+     "bonus": {
+      "range": 30.0
+     }
+    },
+    {
+     "level": 4,
+     "bonus": {
+      "cooldown": -0.2
+     }
+    },
+    {
+     "level": 5,
+     "bonus": {
+      "width": 10.0
+     }
+    },
+    {
+     "level": 6,
+     "bonus": {
+      "damage": 8.0,
+      "range": 20.0
+     }
+    }
+   ],
+   "icon": {
+    "src": "/wiki/cn/icon_w_shovel.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   },
+   "starterOf": "gravedigger"
+  },
+  {
+   "id": "holy_water",
+   "name": {
+    "tr": "Kutsal Su Şişesi",
+    "en": "Holy Water Flask"
+   },
+   "desc": {
+    "tr": "Düşmanların arasına şişe fırlatır; yerde hasar veren, yavaşlatan bir göl kalır.",
+    "en": "Throws a flask among enemies, leaving a pool that damages and slows."
+   },
+   "class": "pool",
+   "evolution": false,
+   "from": null,
+   "evolvesTo": "baptism_flood",
+   "needsPassive": "explosive_essence",
+   "base": {
+    "damage": 6.0,
+    "cooldown": 2.6,
+    "range": 190.0,
+    "count": 1,
+    "pool": 34.0,
+    "pool_time": 3.0,
+    "slow": 0.3,
+    "aoe": true
+   },
+   "levels": [
+    {
+     "level": 2,
+     "bonus": {
+      "damage": 2.0
+     }
+    },
+    {
+     "level": 3,
+     "bonus": {
+      "count": 1
+     }
+    },
+    {
+     "level": 4,
+     "bonus": {
+      "pool": 8.0
+     }
+    },
+    {
+     "level": 5,
+     "bonus": {
+      "cooldown": -0.4
+     }
+    },
+    {
+     "level": 6,
+     "bonus": {
+      "damage": 3.0,
+      "pool_time": 1.0
+     }
+    }
+   ],
+   "icon": {
+    "src": "/wiki/cn/icon_w_holy_water.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   },
+   "starterOf": "alchemist"
+  },
+  {
+   "id": "crossbow",
+   "name": {
+    "tr": "Arbalet",
+    "en": "Crossbow"
+   },
+   "desc": {
+    "tr": "Yavaş ama ağır, delip geçen oklar atar.",
+    "en": "Fires slow but heavy bolts that pierce through."
+   },
+   "class": "projectile",
+   "evolution": false,
+   "from": null,
+   "evolvesTo": "inquisition_ballista",
+   "needsPassive": "hunter_instinct",
+   "base": {
+    "damage": 32.0,
+    "cooldown": 1.9,
+    "range": 260.0,
+    "speed": 560.0,
+    "count": 1,
+    "pierce": 2
+   },
+   "levels": [
+    {
+     "level": 2,
+     "bonus": {
+      "damage": 10.0
+     }
+    },
+    {
+     "level": 3,
+     "bonus": {
+      "pierce": 1
+     }
+    },
+    {
+     "level": 4,
+     "bonus": {
+      "cooldown": -0.3
+     }
+    },
+    {
+     "level": 5,
+     "bonus": {
+      "count": 1
+     }
+    },
+    {
+     "level": 6,
+     "bonus": {
+      "damage": 16.0,
+      "pierce": 2
+     }
+    }
+   ],
+   "icon": {
+    "src": "/wiki/cn/icon_w_crossbow.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   },
+   "starterOf": "inquisitor"
+  },
+  {
+   "id": "wolf_claw",
+   "name": {
+    "tr": "Kurt Pençesi",
+    "en": "Wolf Claw"
+   },
+   "desc": {
+    "tr": "Çok hızlı, kısa pençe darbeleri; vurduğu düşman kanar.",
+    "en": "Very fast, short claw strikes; enemies hit start bleeding."
+   },
+   "class": "melee",
+   "evolution": false,
+   "from": null,
+   "evolvesTo": "bloody_hunt",
+   "needsPassive": "blood_flow",
+   "base": {
+    "damage": 8.0,
+    "cooldown": 0.5,
+    "range": 52.0,
+    "arc": 1.8,
+    "knockback": 60.0,
+    "bleed": 4.0,
+    "bleed_time": 2.0
+   },
+   "levels": [
+    {
+     "level": 2,
+     "bonus": {
+      "damage": 3.0
+     }
+    },
+    {
+     "level": 3,
+     "bonus": {
+      "bleed": 2.0
+     }
+    },
+    {
+     "level": 4,
+     "bonus": {
+      "cooldown": -0.08
+     }
+    },
+    {
+     "level": 5,
+     "bonus": {
+      "range": 10.0
+     }
+    },
+    {
+     "level": 6,
+     "bonus": {
+      "damage": 4.0,
+      "bleed": 3.0
+     }
+    }
+   ],
+   "icon": {
+    "src": "/wiki/cn/icon_w_wolf_claw.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   },
+   "starterOf": "lycan"
+  },
+  {
+   "id": "tarot",
+   "name": {
+    "tr": "Tarot Destesi",
+    "en": "Tarot Deck"
+   },
+   "desc": {
+    "tr": "Dönen kartlar atar; her kart rastgele yakar ya da yavaşlatır.",
+    "en": "Throws spinning cards; each one randomly burns or slows."
+   },
+   "class": "projectile",
+   "evolution": false,
+   "from": null,
+   "evolvesTo": "wheel_of_fate",
+   "needsPassive": "dark_knowledge",
+   "base": {
+    "damage": 9.0,
+    "cooldown": 1.0,
+    "range": 210.0,
+    "speed": 340.0,
+    "count": 2,
+    "pierce": 0
+   },
+   "levels": [
+    {
+     "level": 2,
+     "bonus": {
+      "damage": 3.0
+     }
+    },
+    {
+     "level": 3,
+     "bonus": {
+      "count": 1
+     }
+    },
+    {
+     "level": 4,
+     "bonus": {
+      "cooldown": -0.15
+     }
+    },
+    {
+     "level": 5,
+     "bonus": {
+      "pierce": 1
+     }
+    },
+    {
+     "level": 6,
+     "bonus": {
+      "damage": 4.0,
+      "count": 1
+     }
+    }
+   ],
+   "icon": {
+    "src": "/wiki/cn/icon_w_tarot.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   },
+   "starterOf": "seer"
+  },
+  {
+   "id": "lantern",
+   "name": {
+    "tr": "Kandil",
+    "en": "Lantern"
+   },
+   "desc": {
+    "tr": "Etrafında dönen kandiller değdikleri düşmanları yakar.",
+    "en": "Lanterns orbit around you and burn the enemies they touch."
+   },
+   "class": "orbit",
+   "evolution": false,
+   "from": null,
+   "evolvesTo": "dead_lights",
+   "needsPassive": "spirit_shield",
+   "base": {
+    "damage": 9.0,
+    "cooldown": 0.5,
+    "range": 58.0,
+    "count": 1,
+    "spin": 2.6
+   },
+   "levels": [
+    {
+     "level": 2,
+     "bonus": {
+      "count": 1
+     }
+    },
+    {
+     "level": 3,
+     "bonus": {
+      "damage": 4.0
+     }
+    },
+    {
+     "level": 4,
+     "bonus": {
+      "range": 10.0
+     }
+    },
+    {
+     "level": 5,
+     "bonus": {
+      "count": 1
+     }
+    },
+    {
+     "level": 6,
+     "bonus": {
+      "damage": 6.0,
+      "spin": 0.8
+     }
+    }
+   ],
+   "icon": {
+    "src": "/wiki/cn/icon_w_lantern.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   },
+   "starterOf": "lamplighter"
+  },
+  {
+   "id": "bone_boomerang",
+   "name": {
+    "tr": "Kemik Bumerang",
+    "en": "Bone Boomerang"
+   },
+   "desc": {
+    "tr": "Fırlatılan kemik geri döner; gidişte ve dönüşte vurur.",
+    "en": "A thrown bone that comes back, hitting on the way out and back."
+   },
+   "class": "boomerang",
+   "evolution": false,
+   "from": null,
+   "evolvesTo": "bone_storm",
+   "needsPassive": "max_health",
+   "base": {
+    "damage": 14.0,
+    "cooldown": 1.6,
+    "range": 170.0,
+    "count": 1
+   },
+   "levels": [
+    {
+     "level": 2,
+     "bonus": {
+      "damage": 4.0
+     }
+    },
+    {
+     "level": 3,
+     "bonus": {
+      "range": 30.0
+     }
+    },
+    {
+     "level": 4,
+     "bonus": {
+      "count": 1
+     }
+    },
+    {
+     "level": 5,
+     "bonus": {
+      "cooldown": -0.25
+     }
+    },
+    {
+     "level": 6,
+     "bonus": {
+      "damage": 8.0
+     }
+    }
+   ],
+   "icon": {
+    "src": "/wiki/cn/icon_w_bone_boomerang.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   },
+   "starterOf": "bone_whisperer"
+  },
+  {
+   "id": "cursed_violin",
+   "name": {
+    "tr": "Lanetli Keman",
+    "en": "Cursed Violin"
+   },
+   "desc": {
+    "tr": "Önüne yayılan ses dalgası hasar verir ve düşmanları yavaşlatır.",
+    "en": "A sound wave spreads in front of you, damaging and slowing enemies."
+   },
+   "class": "cone",
+   "evolution": false,
+   "from": null,
+   "evolvesTo": "symphony_of_dead",
+   "needsPassive": "broken_armor",
+   "base": {
+    "damage": 11.0,
+    "cooldown": 1.3,
+    "range": 110.0,
+    "arc": 1.2,
+    "knockback": 40.0,
+    "slow": 0.35,
+    "slow_time": 1.5,
+    "aoe": true
+   },
+   "levels": [
+    {
+     "level": 2,
+     "bonus": {
+      "damage": 4.0
+     }
+    },
+    {
+     "level": 3,
+     "bonus": {
+      "arc": 0.5
+     }
+    },
+    {
+     "level": 4,
+     "bonus": {
+      "range": 20.0
+     }
+    },
+    {
+     "level": 5,
+     "bonus": {
+      "cooldown": -0.2
+     }
+    },
+    {
+     "level": 6,
+     "bonus": {
+      "damage": 6.0,
+      "arc": 0.4
+     }
+    }
+   ],
+   "icon": {
+    "src": "/wiki/cn/icon_w_cursed_violin.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   },
+   "starterOf": "fiddler"
+  },
+  {
+   "id": "silver_pistol",
+   "name": {
+    "tr": "Gümüş Tabanca",
+    "en": "Silver Pistol"
+   },
+   "desc": {
+    "tr": "Art arda altı gümüş kurşun sıkar, sonra şarjör değiştirir.",
+    "en": "Fires six silver bullets in a row, then reloads."
+   },
+   "class": "burst",
+   "evolution": false,
+   "from": null,
+   "evolvesTo": "silver_doom",
+   "needsPassive": "blood_scent",
+   "base": {
+    "damage": 7.0,
+    "cooldown": 2.2,
+    "range": 230.0,
+    "speed": 620.0,
+    "count": 6,
+    "pierce": 0
+   },
+   "levels": [
+    {
+     "level": 2,
+     "bonus": {
+      "damage": 2.0
+     }
+    },
+    {
+     "level": 3,
+     "bonus": {
+      "cooldown": -0.3
+     }
+    },
+    {
+     "level": 4,
+     "bonus": {
+      "pierce": 1
+     }
+    },
+    {
+     "level": 5,
+     "bonus": {
+      "count": 2
+     }
+    },
+    {
+     "level": 6,
+     "bonus": {
+      "damage": 4.0
+     }
+    }
+   ],
+   "icon": {
+    "src": "/wiki/cn/icon_w_silver_pistol.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   },
+   "starterOf": "gunslinger"
+  },
+  {
+   "id": "blood_whip",
+   "name": {
+    "tr": "Kan Kırbacı",
+    "en": "Blood Whip"
+   },
+   "desc": {
+    "tr": "Sağına ve soluna uzun kırbaç şaklatır.",
+    "en": "Cracks a long whip to your left and right."
+   },
+   "class": "whip",
+   "evolution": false,
+   "from": null,
+   "evolvesTo": "thorn_whip",
+   "needsPassive": "regen",
+   "base": {
+    "damage": 15.0,
+    "cooldown": 1.2,
+    "range": 105.0,
+    "width": 22.0,
+    "directions": 2,
+    "knockback": 120.0
+   },
+   "levels": [
+    {
+     "level": 2,
+     "bonus": {
+      "damage": 5.0
+     }
+    },
+    {
+     "level": 3,
+     "bonus": {
+      "range": 20.0
+     }
+    },
+    {
+     "level": 4,
+     "bonus": {
+      "cooldown": -0.18
+     }
+    },
+    {
+     "level": 5,
+     "bonus": {
+      "width": 8.0
+     }
+    },
+    {
+     "level": 6,
+     "bonus": {
+      "damage": 8.0,
+      "range": 15.0
+     }
+    }
+   ],
+   "icon": {
+    "src": "/wiki/cn/icon_w_blood_whip.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   },
+   "starterOf": "medium"
+  },
+  {
+   "id": "earth_splitter",
+   "name": {
+    "tr": "Toprak Yaran",
+    "en": "Earth Splitter"
+   },
+   "desc": {
+    "tr": "Üç yöne birden yeri yaran dev dalgalar.",
+    "en": "Giant waves that split the ground in three directions at once."
+   },
+   "class": "wave",
+   "evolution": true,
+   "from": "shovel",
+   "evolvesTo": null,
+   "needsPassive": null,
+   "base": {
+    "damage": 34.0,
+    "cooldown": 1.1,
+    "range": 260.0,
+    "width": 40.0,
+    "directions": 3
+   },
+   "levels": [],
+   "icon": {
+    "src": "/wiki/cn/icon_w_earth_splitter.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   },
+   "starterOf": null
+  },
+  {
+   "id": "baptism_flood",
+   "name": {
+    "tr": "Vaftiz Seli",
+    "en": "Baptism Flood"
+   },
+   "desc": {
+    "tr": "Üç şişe birden; göller büyük, uzun ömürlü ve güçlü yavaşlatır.",
+    "en": "Three flasks at once; the pools are large, last longer and slow hard."
+   },
+   "class": "pool",
+   "evolution": true,
+   "from": "holy_water",
+   "evolvesTo": null,
+   "needsPassive": null,
+   "base": {
+    "damage": 12.0,
+    "cooldown": 1.8,
+    "range": 220.0,
+    "count": 3,
+    "pool": 56.0,
+    "pool_time": 5.0,
+    "slow": 0.5,
+    "aoe": true
+   },
+   "levels": [],
+   "icon": {
+    "src": "/wiki/cn/icon_w_baptism_flood.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   },
+   "starterOf": null
+  },
+  {
+   "id": "inquisition_ballista",
+   "name": {
+    "tr": "Engizisyon Balistası",
+    "en": "Inquisition Ballista"
+   },
+   "desc": {
+    "tr": "Üç dev ok her şeyi deler; elit ve boss'lara iki kat hasar.",
+    "en": "Three giant bolts pierce everything; double damage to elites and bosses."
+   },
+   "class": "projectile",
+   "evolution": true,
+   "from": "crossbow",
+   "evolvesTo": null,
+   "needsPassive": null,
+   "base": {
+    "damage": 60.0,
+    "cooldown": 1.5,
+    "range": 300.0,
+    "speed": 640.0,
+    "count": 3,
+    "pierce": 99,
+    "elite_mult": 2.0
+   },
+   "levels": [],
+   "icon": {
+    "src": "/wiki/cn/icon_w_inquisition_ballista.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   },
+   "starterOf": null
+  },
+  {
+   "id": "bloody_hunt",
+   "name": {
+    "tr": "Kanlı Av",
+    "en": "Bloody Hunt"
+   },
+   "desc": {
+    "tr": "Pençeler daha geniş ve derin keser; her isabet can yeniler.",
+    "en": "Claws cut wider and deeper; every hit restores health."
+   },
+   "class": "melee",
+   "evolution": true,
+   "from": "wolf_claw",
+   "evolvesTo": null,
+   "needsPassive": null,
+   "base": {
+    "damage": 18.0,
+    "cooldown": 0.38,
+    "range": 66.0,
+    "arc": 2.6,
+    "knockback": 80.0,
+    "bleed": 10.0,
+    "bleed_time": 2.5,
+    "heal_hit": 1.0
+   },
+   "levels": [],
+   "icon": {
+    "src": "/wiki/cn/icon_w_bloody_hunt.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   },
+   "starterOf": null
+  },
+  {
+   "id": "wheel_of_fate",
+   "name": {
+    "tr": "Kader Çarkı",
+    "en": "Wheel of Fate"
+   },
+   "desc": {
+    "tr": "Beş kart birden; etkileri çok daha güçlü.",
+    "en": "Five cards at once, with much stronger effects."
+   },
+   "class": "projectile",
+   "evolution": true,
+   "from": "tarot",
+   "evolvesTo": null,
+   "needsPassive": null,
+   "base": {
+    "damage": 18.0,
+    "cooldown": 0.8,
+    "range": 240.0,
+    "speed": 360.0,
+    "count": 5,
+    "pierce": 1,
+    "status_power": 2.0
+   },
+   "levels": [],
+   "icon": {
+    "src": "/wiki/cn/icon_w_wheel_of_fate.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   },
+   "starterOf": null
+  },
+  {
+   "id": "dead_lights",
+   "name": {
+    "tr": "Ölü Işıklar Halkası",
+    "en": "Ring of Dead Lights"
+   },
+   "desc": {
+    "tr": "Dört mavi kandil; düşman mermilerini de söndürür.",
+    "en": "Four blue lanterns that also snuff out enemy bullets."
+   },
+   "class": "orbit",
+   "evolution": true,
+   "from": "lantern",
+   "evolvesTo": null,
+   "needsPassive": null,
+   "base": {
+    "damage": 22.0,
+    "cooldown": 0.4,
+    "range": 76.0,
+    "count": 4,
+    "spin": 3.4,
+    "block_bullets": true
+   },
+   "levels": [],
+   "icon": {
+    "src": "/wiki/cn/icon_w_dead_lights.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   },
+   "starterOf": null
+  },
+  {
+   "id": "bone_storm",
+   "name": {
+    "tr": "Kemik Kasırgası",
+    "en": "Bone Storm"
+   },
+   "desc": {
+    "tr": "Üç bumerang yelpaze hâlinde döner.",
+    "en": "Three boomerangs spin out in a fan."
+   },
+   "class": "boomerang",
+   "evolution": true,
+   "from": "bone_boomerang",
+   "evolvesTo": null,
+   "needsPassive": null,
+   "base": {
+    "damage": 28.0,
+    "cooldown": 1.2,
+    "range": 220.0,
+    "count": 3
+   },
+   "levels": [],
+   "icon": {
+    "src": "/wiki/cn/icon_w_bone_storm.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   },
+   "starterOf": null
+  },
+  {
+   "id": "symphony_of_dead",
+   "name": {
+    "tr": "Ölüler Senfonisi",
+    "en": "Symphony of the Dead"
+   },
+   "desc": {
+    "tr": "Ses dalgası her yöne yayılır.",
+    "en": "The sound wave spreads in every direction."
+   },
+   "class": "cone",
+   "evolution": true,
+   "from": "cursed_violin",
+   "evolvesTo": null,
+   "needsPassive": null,
+   "base": {
+    "damage": 22.0,
+    "cooldown": 1.1,
+    "range": 140.0,
+    "arc": 6.3,
+    "knockback": 60.0,
+    "slow": 0.5,
+    "slow_time": 2.0,
+    "aoe": true
+   },
+   "levels": [],
+   "icon": {
+    "src": "/wiki/cn/icon_w_symphony_of_dead.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   },
+   "starterOf": null
+  },
+  {
+   "id": "silver_doom",
+   "name": {
+    "tr": "Gümüş Kıyamet",
+    "en": "Silver Doom"
+   },
+   "desc": {
+    "tr": "On iki delici gümüş kurşunluk yaylım ateşi.",
+    "en": "A volley of twelve piercing silver bullets."
+   },
+   "class": "burst",
+   "evolution": true,
+   "from": "silver_pistol",
+   "evolvesTo": null,
+   "needsPassive": null,
+   "base": {
+    "damage": 13.0,
+    "cooldown": 1.8,
+    "range": 260.0,
+    "speed": 700.0,
+    "count": 12,
+    "pierce": 2
+   },
+   "levels": [],
+   "icon": {
+    "src": "/wiki/cn/icon_w_silver_doom.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   },
+   "starterOf": null
+  },
+  {
+   "id": "thorn_whip",
+   "name": {
+    "tr": "Dikenli Kırbaç",
+    "en": "Thorn Whip"
+   },
+   "desc": {
+    "tr": "Dört yöne şaklar; isabet eden her şaklatma can yeniler.",
+    "en": "Cracks in four directions; every crack that lands restores health."
+   },
+   "class": "whip",
+   "evolution": true,
+   "from": "blood_whip",
+   "evolvesTo": null,
+   "needsPassive": null,
+   "base": {
+    "damage": 30.0,
+    "cooldown": 1.0,
+    "range": 140.0,
+    "width": 30.0,
+    "directions": 4,
+    "knockback": 150.0,
+    "heal_hit": 2.0
+   },
+   "levels": [],
+   "icon": {
+    "src": "/wiki/cn/icon_w_thorn_whip.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   },
+   "starterOf": null
+  }
+ ],
+ "statNames": {
+  "damage": {
+   "tr": "Hasar",
+   "en": "Damage"
+  },
+  "cooldown": {
+   "tr": "Bekleme",
+   "en": "Cooldown"
+  },
+  "range": {
+   "tr": "Menzil",
+   "en": "Range"
+  },
+  "count": {
+   "tr": "Mermi",
+   "en": "Projectiles"
+  },
+  "explode": {
+   "tr": "Patlama",
+   "en": "Explosion"
+  },
+  "burn": {
+   "tr": "Yanma",
+   "en": "Burn"
+  },
+  "swings": {
+   "tr": "Savuruş",
+   "en": "Swing"
+  },
+  "pierce": {
+   "tr": "Delme",
+   "en": "Pierce"
+  },
+  "arc": {
+   "tr": "Yay",
+   "en": "Arc"
+  },
+  "knockback": {
+   "tr": "İtme",
+   "en": "Knockback"
+  },
+  "chains": {
+   "tr": "Sıçrama",
+   "en": "Bounces"
+  },
+  "jump": {
+   "tr": "Sıçrama mesafesi",
+   "en": "Bounce range"
+  },
+  "delay": {
+   "tr": "Gecikme",
+   "en": "Delay"
+  },
+  "width": {
+   "tr": "Genişlik",
+   "en": "Width"
+  },
+  "pool": {
+   "tr": "Göl",
+   "en": "Pool"
+  },
+  "pool_time": {
+   "tr": "Göl süresi",
+   "en": "Pool time"
+  },
+  "bleed": {
+   "tr": "Kanama",
+   "en": "Bleed"
+  },
+  "spin": {
+   "tr": "Dönüş",
+   "en": "Spin"
+  },
+  "directions": {
+   "tr": "Yön",
+   "en": "Directions"
+  },
+  "speed": {
+   "tr": "Mermi hızı",
+   "en": "Projectile speed"
+  },
+  "slow": {
+   "tr": "Yavaşlatma",
+   "en": "Slow"
+  },
+  "bleed_time": {
+   "tr": "Kanama süresi",
+   "en": "Bleed time"
+  },
+  "slow_time": {
+   "tr": "Yavaşlatma süresi",
+   "en": "Slow time"
+  },
+  "burn_time": {
+   "tr": "Yanma süresi",
+   "en": "Burn time"
+  },
+  "explode_mult": {
+   "tr": "Patlama oranı",
+   "en": "Blast ratio"
+  },
+  "heal_hit": {
+   "tr": "İsabet başına can",
+   "en": "Heal per hit"
+  },
+  "elite_mult": {
+   "tr": "Elit çarpanı",
+   "en": "Elite multiplier"
+  },
+  "status_power": {
+   "tr": "Etki gücü",
+   "en": "Effect power"
+  },
+  "block_bullets": {
+   "tr": "Mermi söndürür",
+   "en": "Blocks bullets"
+  },
+  "aoe": {
+   "tr": "Alan hasarı",
+   "en": "Area damage"
+  }
+ },
+ "passives": [
+  {
+   "id": "damage",
+   "name": {
+    "tr": "Keskin Ruh",
+    "en": "Keen Spirit"
+   },
+   "category": {
+    "tr": "Hasar",
+    "en": "Damage"
+   },
+   "desc": {
+    "tr": "Tüm hasar +%10",
+    "en": "All damage +10%"
+   },
+   "icon": {
+    "src": "/wiki/cn/icon_damage.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   },
+   "evolves": [
+    "talisman"
+   ]
+  },
+  {
+   "id": "attack_speed",
+   "name": {
+    "tr": "Hızlı Büyü",
+    "en": "Quick Spell"
+   },
+   "category": {
+    "tr": "Saldırı hızı",
+    "en": "Attack speed"
+   },
+   "desc": {
+    "tr": "Bekleme süreleri -%8",
+    "en": "Cooldowns -8%"
+   },
+   "icon": {
+    "src": "/wiki/cn/icon_attack_speed.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   },
+   "evolves": [
+    "chain"
+   ]
+  },
+  {
+   "id": "area",
+   "name": {
+    "tr": "Uzak Görüş",
+    "en": "Far Sight"
+   },
+   "category": {
+    "tr": "Menzil",
+    "en": "Range"
+   },
+   "desc": {
+    "tr": "Menzil ve alan +%10",
+    "en": "Range and area +10%"
+   },
+   "icon": {
+    "src": "/wiki/cn/icon_range.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   },
+   "evolves": [
+    "spear"
+   ]
+  },
+  {
+   "id": "move",
+   "name": {
+    "tr": "Çevik Adımlar",
+    "en": "Nimble Steps"
+   },
+   "category": {
+    "tr": "Hareket",
+    "en": "Movement"
+   },
+   "desc": {
+    "tr": "Hareket hızı +%8",
+    "en": "Move speed +8%"
+   },
+   "icon": {
+    "src": "/wiki/cn/icon_move_speed.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   },
+   "evolves": [
+    "sickle"
+   ]
+  },
+  {
+   "id": "armor",
+   "name": {
+    "tr": "Demir Yelek",
+    "en": "Iron Vest"
+   },
+   "category": {
+    "tr": "Savunma",
+    "en": "Defense"
+   },
+   "desc": {
+    "tr": "Alınan her darbe -1",
+    "en": "Each hit taken -1"
+   },
+   "icon": {
+    "src": "/wiki/cn/icon_armor.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   },
+   "evolves": [
+    "shovel"
+   ]
+  },
+  {
+   "id": "max_health",
+   "name": {
+    "tr": "Sağlam Yürek",
+    "en": "Stout Heart"
+   },
+   "category": {
+    "tr": "Savunma",
+    "en": "Defense"
+   },
+   "desc": {
+    "tr": "Maks. sağlık +20 ve 20 can",
+    "en": "Max health +20 and 20 health"
+   },
+   "icon": {
+    "src": "/wiki/cn/icon_max_health.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   },
+   "evolves": [
+    "bone_boomerang"
+   ]
+  },
+  {
+   "id": "regen",
+   "name": {
+    "tr": "Şafak Nefesi",
+    "en": "Breath of Dawn"
+   },
+   "category": {
+    "tr": "İyileştirme",
+    "en": "Healing"
+   },
+   "desc": {
+    "tr": "Saniyede +0,4 can yenile",
+    "en": "Regenerate +0.4 health per second"
+   },
+   "icon": {
+    "src": "/wiki/cn/icon_level_heal.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   },
+   "evolves": [
+    "censer",
+    "blood_whip"
+   ]
+  },
+  {
+   "id": "magnet",
+   "name": {
+    "tr": "Ay Çekimi",
+    "en": "Moon Pull"
+   },
+   "category": {
+    "tr": "Toplama",
+    "en": "Pickup"
+   },
+   "desc": {
+    "tr": "Toplama alanı +%25",
+    "en": "Pickup range +25%"
+   },
+   "icon": {
+    "src": "/wiki/cn/icon_magnet.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   },
+   "evolves": []
+  },
+  {
+   "id": "blood_flow",
+   "name": {
+    "tr": "Kan Akışı",
+    "en": "Blood Flow"
+   },
+   "category": {
+    "tr": "İyileştirme",
+    "en": "Healing"
+   },
+   "desc": {
+    "tr": "Öldürme başına %3 şansla 2 can (en çok %15)",
+    "en": "3% chance per kill to heal 2 health (up to 15%)"
+   },
+   "icon": {
+    "src": "/wiki/cn/icon_p_blood_flow.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   },
+   "evolves": [
+    "wolf_claw"
+   ]
+  },
+  {
+   "id": "dark_knowledge",
+   "name": {
+    "tr": "Karanlık Bilgi",
+    "en": "Dark Knowledge"
+   },
+   "category": {
+    "tr": "Ekonomi",
+    "en": "Economy"
+   },
+   "desc": {
+    "tr": "XP kazanımı +%8",
+    "en": "XP gain +8%"
+   },
+   "icon": {
+    "src": "/wiki/cn/icon_p_dark_knowledge.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   },
+   "evolves": [
+    "tarot"
+   ]
+  },
+  {
+   "id": "broken_armor",
+   "name": {
+    "tr": "Kırık Zırh",
+    "en": "Broken Armor"
+   },
+   "category": {
+    "tr": "Hasar",
+    "en": "Damage"
+   },
+   "desc": {
+    "tr": "Boss dışı düşmanlara hasar +%12",
+    "en": "Damage to non-boss enemies +12%"
+   },
+   "icon": {
+    "src": "/wiki/cn/icon_p_broken_armor.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   },
+   "evolves": [
+    "cursed_violin"
+   ]
+  },
+  {
+   "id": "spirit_shield",
+   "name": {
+    "tr": "Ruh Kalkanı",
+    "en": "Spirit Shield"
+   },
+   "category": {
+    "tr": "Savunma",
+    "en": "Defense"
+   },
+   "desc": {
+    "tr": "Belirli aralıkla bir darbeyi engeller (30 sn, her sv -3 sn)",
+    "en": "Blocks a hit at intervals (30 sec, -3 sec per level)"
+   },
+   "icon": {
+    "src": "/wiki/cn/icon_p_spirit_shield.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   },
+   "evolves": [
+    "lantern"
+   ]
+  },
+  {
+   "id": "hunter_instinct",
+   "name": {
+    "tr": "Avcı İçgüdüsü",
+    "en": "Hunter's Instinct"
+   },
+   "category": {
+    "tr": "Hasar",
+    "en": "Damage"
+   },
+   "desc": {
+    "tr": "Elit ve boss düşmanlara hasar +%15",
+    "en": "Damage to elite and boss enemies +15%"
+   },
+   "icon": {
+    "src": "/wiki/cn/icon_p_hunter_instinct.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   },
+   "evolves": [
+    "crossbow"
+   ]
+  },
+  {
+   "id": "explosive_essence",
+   "name": {
+    "tr": "Patlayıcı Öz",
+    "en": "Explosive Essence"
+   },
+   "category": {
+    "tr": "Alan",
+    "en": "Area"
+   },
+   "desc": {
+    "tr": "Alan hasarı +%12 (aura, çan, patlamalar)",
+    "en": "Area damage +12% (aura, bell, explosions)"
+   },
+   "icon": {
+    "src": "/wiki/cn/icon_p_explosive_essence.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   },
+   "evolves": [
+    "holy_water"
+   ]
+  },
+  {
+   "id": "blood_scent",
+   "name": {
+    "tr": "Kan Kokusu",
+    "en": "Scent of Blood"
+   },
+   "category": {
+    "tr": "Hasar",
+    "en": "Damage"
+   },
+   "desc": {
+    "tr": "Canı %35 altındaki düşmanlara hasar +%15",
+    "en": "Damage to enemies below 35% health +15%"
+   },
+   "icon": {
+    "src": "/wiki/cn/icon_p_blood_scent.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   },
+   "evolves": [
+    "silver_pistol"
+   ]
+  }
+ ],
+ "relics": [
+  {
+   "id": "bloody_necklace",
+   "name": {
+    "tr": "Kanlı Kolye",
+    "en": "Bloody Necklace"
+   },
+   "rarity": "rare",
+   "category": {
+    "tr": "İyileşme",
+    "en": "Recovery"
+   },
+   "desc": {
+    "tr": "Her 10 öldürmede 2 can yeniler.",
+    "en": "Heals 2 health every 10 kills."
+   },
+   "drawback": null,
+   "icon": {
+    "src": "/wiki/cn/relic_bloody_necklace.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   }
+  },
+  {
+   "id": "moon_mirror",
+   "name": {
+    "tr": "Ay Aynası",
+    "en": "Moon Mirror"
+   },
+   "rarity": "rare",
+   "category": {
+    "tr": "Gelişim",
+    "en": "Upgrades"
+   },
+   "desc": {
+    "tr": "Toplama alanı +%40.",
+    "en": "Pickup range +40%."
+   },
+   "drawback": null,
+   "icon": {
+    "src": "/wiki/cn/relic_moon_mirror.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   }
+  },
+  {
+   "id": "broken_cross",
+   "name": {
+    "tr": "Kırık Haç",
+    "en": "Broken Cross"
+   },
+   "rarity": "rare",
+   "category": {
+    "tr": "Savunma",
+    "en": "Defense"
+   },
+   "desc": {
+    "tr": "Tüm iyileşmeler +%50.",
+    "en": "All healing +50%."
+   },
+   "drawback": {
+    "tr": "Hareket hızı -%10.",
+    "en": "Move speed -10%."
+   },
+   "icon": {
+    "src": "/wiki/cn/relic_broken_cross.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   }
+  },
+  {
+   "id": "crimson_heart",
+   "name": {
+    "tr": "Kızıl Kalp",
+    "en": "Crimson Heart"
+   },
+   "rarity": "epic",
+   "category": {
+    "tr": "Risk / ödül",
+    "en": "Risk / reward"
+   },
+   "desc": {
+    "tr": "Tüm hasar +%25.",
+    "en": "All damage +25%."
+   },
+   "drawback": {
+    "tr": "Maks. can -%20.",
+    "en": "Max health -20%."
+   },
+   "icon": {
+    "src": "/wiki/cn/relic_crimson_heart.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   }
+  },
+  {
+   "id": "death_seal",
+   "name": {
+    "tr": "Ölüm Mührü",
+    "en": "Seal of Death"
+   },
+   "rarity": "epic",
+   "category": {
+    "tr": "Boss",
+    "en": "Boss"
+   },
+   "desc": {
+    "tr": "Boss'lara verilen hasar +%30.",
+    "en": "Damage to bosses +30%."
+   },
+   "drawback": null,
+   "icon": {
+    "src": "/wiki/cn/relic_death_seal.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   }
+  },
+  {
+   "id": "cursed_fang",
+   "name": {
+    "tr": "Lanetli Diş",
+    "en": "Cursed Fang"
+   },
+   "rarity": "legendary",
+   "category": {
+    "tr": "Risk / ödül",
+    "en": "Risk / reward"
+   },
+   "desc": {
+    "tr": "Kazanılan Ay Taşı ve deneyim +%20.",
+    "en": "Moonstone and experience earned +20%."
+   },
+   "drawback": {
+    "tr": "Düşmanlar %15 daha hızlı.",
+    "en": "Enemies are 15% faster."
+   },
+   "icon": {
+    "src": "/wiki/cn/relic_cursed_fang.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   }
+  },
+  {
+   "id": "spirit_lantern",
+   "name": {
+    "tr": "Ruh Feneri",
+    "en": "Spirit Lantern"
+   },
+   "rarity": "legendary",
+   "category": {
+    "tr": "Yardımcı",
+    "en": "Helper"
+   },
+   "desc": {
+    "tr": "Her 60 saniyede 12 saniyeliğine etrafında dönen bir ruh çağırır.",
+    "en": "Every 60 seconds, summons a spirit that circles you for 12 seconds."
+   },
+   "drawback": null,
+   "icon": {
+    "src": "/wiki/cn/relic_spirit_lantern.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   }
+  },
+  {
+   "id": "last_breath",
+   "name": {
+    "tr": "Son Nefes",
+    "en": "Last Breath"
+   },
+   "rarity": "legendary",
+   "category": {
+    "tr": "Acil savunma",
+    "en": "Emergency defense"
+   },
+   "desc": {
+    "tr": "Can %15'in altına düşünce 3 sn kalkan. Turda bir kez.",
+    "en": "A 3 sec shield when health drops below 15%. Once per run."
+   },
+   "drawback": null,
+   "icon": {
+    "src": "/wiki/cn/relic_last_breath.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   }
+  }
+ ],
+ "rarities": {
+  "rare": {
+   "name": {
+    "tr": "Nadir",
+    "en": "Rare"
+   },
+   "color": "#59a5ff"
+  },
+  "epic": {
+   "name": {
+    "tr": "Destansı",
+    "en": "Epic"
+   },
+   "color": "#bf66ff"
+  },
+  "legendary": {
+   "name": {
+    "tr": "Efsanevi",
+    "en": "Legendary"
+   },
+   "color": "#ffb733"
+  }
+ },
+ "meta": [
+  {
+   "id": "vitality",
+   "name": {
+    "tr": "Dayanıklılık",
+    "en": "Vitality"
+   },
+   "desc": {
+    "tr": "Maks. sağlık +10",
+    "en": "Max health +10"
+   },
+   "cost": [
+    20,
+    40,
+    70,
+    110,
+    160
+   ],
+   "icon": {
+    "src": "/wiki/cn/icon_meta_vitality.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   }
+  },
+  {
+   "id": "might",
+   "name": {
+    "tr": "Güç",
+    "en": "Might"
+   },
+   "desc": {
+    "tr": "Hasar +%5",
+    "en": "Damage +5%"
+   },
+   "cost": [
+    30,
+    60,
+    100,
+    150,
+    220
+   ],
+   "icon": {
+    "src": "/wiki/cn/icon_meta_might.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   }
+  },
+  {
+   "id": "haste",
+   "name": {
+    "tr": "Çeviklik",
+    "en": "Agility"
+   },
+   "desc": {
+    "tr": "Hareket hızı +%4",
+    "en": "Move speed +4%"
+   },
+   "cost": [
+    25,
+    50,
+    90,
+    140,
+    200
+   ],
+   "icon": {
+    "src": "/wiki/cn/icon_meta_haste.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   }
+  },
+  {
+   "id": "magnet",
+   "name": {
+    "tr": "Çekim",
+    "en": "Magnetism"
+   },
+   "desc": {
+    "tr": "Toplama alanı +%15",
+    "en": "Pickup range +15%"
+   },
+   "cost": [
+    15,
+    30,
+    60,
+    100,
+    150
+   ],
+   "icon": {
+    "src": "/wiki/cn/icon_meta_magnet.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   }
+  },
+  {
+   "id": "armor",
+   "name": {
+    "tr": "Zırh",
+    "en": "Armor"
+   },
+   "desc": {
+    "tr": "Alınan her darbe -1",
+    "en": "Each hit taken -1"
+   },
+   "cost": [
+    80,
+    160,
+    280
+   ],
+   "icon": {
+    "src": "/wiki/cn/icon_meta_armor.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   }
+  },
+  {
+   "id": "greed",
+   "name": {
+    "tr": "Hırs",
+    "en": "Greed"
+   },
+   "desc": {
+    "tr": "Kazanılan Ay Taşı +%10",
+    "en": "Moonstone earned +10%"
+   },
+   "cost": [
+    40,
+    80,
+    130,
+    190,
+    260
+   ],
+   "icon": {
+    "src": "/wiki/cn/icon_meta_greed.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   }
+  },
+  {
+   "id": "revival",
+   "name": {
+    "tr": "Yeniden Doğuş",
+    "en": "Rebirth"
+   },
+   "desc": {
+    "tr": "Turda bir kez yarı canla dirilirsin",
+    "en": "Revive once per run with half health"
+   },
+   "cost": [
+    300
+   ],
+   "icon": {
+    "src": "/wiki/cn/icon_meta_revival.png",
+    "frames": 1,
+    "w": 48,
+    "h": 48
+   }
+  }
+ ],
+ "skillTree": [
+  {
+   "id": "attack",
+   "name": {
+    "tr": "Saldırı",
+    "en": "Offense"
+   },
+   "color": "#ff7266",
+   "nodes": [
+    {
+     "id": "a1",
+     "name": {
+      "tr": "Keskinlik",
+      "en": "Sharpness"
+     },
+     "desc": {
+      "tr": "Hasar +%4",
+      "en": "Damage +4%"
+     },
+     "max": 3
+    },
+    {
+     "id": "a2",
+     "name": {
+      "tr": "Seri El",
+      "en": "Quick Hand"
+     },
+     "desc": {
+      "tr": "Bekleme süreleri -%4",
+      "en": "Cooldowns -4%"
+     },
+     "max": 3
+    },
+    {
+     "id": "a3",
+     "name": {
+      "tr": "Silah Ustası",
+      "en": "Weapon Master"
+     },
+     "desc": {
+      "tr": "Başlangıç silahı Sv 2 başlar",
+      "en": "Starting weapon begins at Lv 2"
+     },
+     "max": 1
+    }
+   ]
+  },
+  {
+   "id": "defense",
+   "name": {
+    "tr": "Savunma",
+    "en": "Defense"
+   },
+   "color": "#7fbfff",
+   "nodes": [
+    {
+     "id": "d1",
+     "name": {
+      "tr": "Kalın Deri",
+      "en": "Thick Hide"
+     },
+     "desc": {
+      "tr": "Maks. sağlık +8",
+      "en": "Max health +8"
+     },
+     "max": 3
+    },
+    {
+     "id": "d2",
+     "name": {
+      "tr": "Sert Duruş",
+      "en": "Firm Stance"
+     },
+     "desc": {
+      "tr": "Alınan her darbe -1",
+      "en": "Each hit taken -1"
+     },
+     "max": 2
+    },
+    {
+     "id": "d3",
+     "name": {
+      "tr": "Koruyucu Işık",
+      "en": "Guardian Light"
+     },
+     "desc": {
+      "tr": "Her 60 sn'de 2 sn kalkan",
+      "en": "A 2 sec shield every 60 sec"
+     },
+     "max": 1
+    }
+   ]
+  },
+  {
+   "id": "spirit",
+   "name": {
+    "tr": "Ruh",
+    "en": "Spirit"
+   },
+   "color": "#bf99ff",
+   "nodes": [
+    {
+     "id": "s1",
+     "name": {
+      "tr": "Ruh Çekimi",
+      "en": "Spirit Pull"
+     },
+     "desc": {
+      "tr": "Toplama alanı +%8",
+      "en": "Pickup range +8%"
+     },
+     "max": 3
+    },
+    {
+     "id": "s2",
+     "name": {
+      "tr": "Gece Bilgisi",
+      "en": "Night Lore"
+     },
+     "desc": {
+      "tr": "XP kazanımı +%5",
+      "en": "XP gain +5%"
+     },
+     "max": 2
+    },
+    {
+     "id": "s3",
+     "name": {
+      "tr": "Kader Okuma",
+      "en": "Fate Reading"
+     },
+     "desc": {
+      "tr": "Turda +1 yeniden çekme ve +1 kart çıkarma",
+      "en": "+1 reroll and +1 banish per run"
+     },
+     "max": 1
+    }
+   ]
+  }
+ ],
+ "curse": [
+  {
+   "at": 0.0,
+   "name": {
+    "tr": "Sessiz Gece",
+    "en": "Silent Night"
+   },
+   "color": "#bfb2cc"
+  },
+  {
+   "at": 25.0,
+   "name": {
+    "tr": "Kızıl Titreşim",
+    "en": "Crimson Tremor"
+   },
+   "color": "#ff998c"
+  },
+  {
+   "at": 50.0,
+   "name": {
+    "tr": "Kanlı Gölgeler",
+    "en": "Bloody Shadows"
+   },
+   "color": "#ff6b6b"
+  },
+  {
+   "at": 75.0,
+   "name": {
+    "tr": "Lanetli Alanlar",
+    "en": "Cursed Grounds"
+   },
+   "color": "#f23f59"
+  },
+  {
+   "at": 100.0,
+   "name": {
+    "tr": "Kanlı Tutulma",
+    "en": "Blood Eclipse"
+   },
+   "color": "#ff263f"
+  }
+ ],
+ "mapEvents": [
+  {
+   "id": "blood_rain",
+   "name": {
+    "tr": "Kan Yağmuru",
+    "en": "Blood Rain"
+   },
+   "desc": {
+    "tr": "Düşmanlar hızlandı, XP kazanımı +%50!",
+    "en": "Enemies sped up, XP gain +50%!"
+   },
+   "time": 20.0,
+   "color": "#ff4c59"
+  },
+  {
+   "id": "spirit_storm",
+   "name": {
+    "tr": "Ruh Fırtınası",
+    "en": "Spirit Storm"
+   },
+   "desc": {
+    "tr": "Mavi alana gir: XP kristalleri yağıyor!",
+    "en": "Step into the blue area: XP crystals are raining!"
+   },
+   "time": 15.0,
+   "color": "#7fd8ff"
+  },
+  {
+   "id": "holy_ground",
+   "name": {
+    "tr": "Kutsal Alan",
+    "en": "Holy Ground"
+   },
+   "desc": {
+    "tr": "Işıklı alanda iyileşirsin; düşmanlar yanar.",
+    "en": "You heal in the lit area; enemies burn."
+   },
+   "time": 22.0,
+   "color": "#ffe57f"
+  }
+ ],
+ "eliteAffixes": [
+  {
+   "id": "swift",
+   "name": {
+    "tr": "Hızlı",
+    "en": "Swift"
+   },
+   "color": "#8ce5ff"
+  },
+  {
+   "id": "armored",
+   "name": {
+    "tr": "Zırhlı",
+    "en": "Armored"
+   },
+   "color": "#bfc6d8"
+  },
+  {
+   "id": "volatile",
+   "name": {
+    "tr": "Patlayıcı",
+    "en": "Explosive"
+   },
+   "color": "#ff8c33"
+  },
+  {
+   "id": "summoner",
+   "name": {
+    "tr": "Çağırıcı",
+    "en": "Summoner"
+   },
+   "color": "#99ff8c"
+  },
+  {
+   "id": "vampiric",
+   "name": {
+    "tr": "Vampirik",
+    "en": "Vampiric"
+   },
+   "color": "#ff4c72"
+  }
+ ],
+ "dailyMods": [
+  {
+   "id": "glass",
+   "name": {
+    "tr": "Cam Top",
+    "en": "Glass Cannon"
+   },
+   "desc": {
+    "tr": "Canın yarıya iner, hasarın %50 artar.",
+    "en": "Your health is halved, your damage rises by 50%."
+   }
+  },
+  {
+   "id": "swarm",
+   "name": {
+    "tr": "Sürü Gecesi",
+    "en": "Swarm Night"
+   },
+   "desc": {
+    "tr": "Düşmanlar %35 daha sık gelir.",
+    "en": "Enemies arrive 35% more often."
+   }
+  },
+  {
+   "id": "brutes",
+   "name": {
+    "tr": "Kalın Deri",
+    "en": "Thick Hide"
+   },
+   "desc": {
+    "tr": "Düşmanların canı %40 fazla.",
+    "en": "Enemies have 40% more health."
+   }
+  },
+  {
+   "id": "treasure",
+   "name": {
+    "tr": "Hazine Gecesi",
+    "en": "Treasure Night"
+   },
+   "desc": {
+    "tr": "Sandıklar çok daha sık çıkar.",
+    "en": "Chests appear much more often."
+   }
+  },
+  {
+   "id": "haste",
+   "name": {
+    "tr": "Telaş",
+    "en": "Haste"
+   },
+   "desc": {
+    "tr": "Hızın %20 artar, düşmanlar da %15 hızlanır.",
+    "en": "You move 20% faster, enemies 15% faster too."
+   }
+  },
+  {
+   "id": "cursed",
+   "name": {
+    "tr": "Lanetli Ay",
+    "en": "Cursed Moon"
+   },
+   "desc": {
+    "tr": "Kızıl Ay laneti iki kat hızlı dolar.",
+    "en": "The Blood Moon curse fills twice as fast."
+   }
+  }
+ ],
+ "modes": [
+  {
+   "id": "story",
+   "icon": "icon_moon",
+   "name": {
+    "tr": "Hikâye",
+    "en": "Story"
+   },
+   "tagline": {
+    "tr": "Şafağa kadar dayan, boss'u yen, sıradaki haritayı aç.",
+    "en": "Hold out until dawn, beat the boss, unlock the next map."
+   },
+   "points": [
+    {
+     "tr": "Her haritada 5 dakika boyunca giderek yoğunlaşan dalgalar gelir; sonunda haritanın boss'u uyanır.",
+     "en": "Each map throws 5 minutes of ever-thickening waves at you, then the map's boss wakes up."
+    },
+    {
+     "tr": "Boss'u yenmek bir sonraki haritayı açar ve Kan Yakutu ile büyük sandık kazandırır.",
+     "en": "Beating the boss unlocks the next map and rewards Blood Rubies and a big chest."
+    },
+    {
+     "tr": "İki zorluk var: Normal ve Kâbus. Kâbus'ta düşmanlar daha güçlüdür, ödüller %75 fazladır.",
+     "en": "Two difficulties: Normal and Nightmare. Nightmare enemies hit harder and rewards are 75% higher."
+    }
+   ],
+   "showDifficulties": true
+  },
+  {
+   "id": "endless",
+   "icon": "icon_damage",
+   "name": {
+    "tr": "Sonsuz Mod",
+    "en": "Endless Mode"
+   },
+   "tagline": {
+    "tr": "Gece hiç bitmez. Ne kadar dayanabilirsin?",
+    "en": "The night never ends. How long can you last?"
+   },
+   "points": [
+    {
+     "tr": "Unutulmuş Mezarlık'ta, sabit Normal zorlukta oynanır; böylece dünya sıralaması adil kalır.",
+     "en": "Played in the Forgotten Graveyard on fixed Normal difficulty, so the world leaderboard stays fair."
+    },
+    {
+     "tr": "İlk 5 dakikadan sonra düşmanların canı ve hasarı sürekli artar, daha sık ve kalabalık gelirler.",
+     "en": "After the first 5 minutes enemy health and damage keep rising, and they come faster and in bigger groups."
+    },
+    {
+     "tr": "Her 5 dakikada bir boss gelir; her yeni boss bir öncekinden daha dayanıklıdır.",
+     "en": "A boss arrives every 5 minutes, each one tougher than the last."
+    },
+    {
+     "tr": "Her 45 saniyede bir özel olay: sürüler, halkalar, elitler ve Cellat.",
+     "en": "A special event every 45 seconds: swarms, rings, elites and the Executioner."
+    },
+    {
+     "tr": "Skor hayatta kalınan süredir; kullanıcı adınla dünya sıralamasına girersin.",
+     "en": "Your score is the time you survive; you join the world leaderboard with your username."
+    }
+   ]
+  },
+  {
+   "id": "daily",
+   "icon": "icon_meta_greed",
+   "name": {
+    "tr": "Günlük Meydan Okuma",
+    "en": "Daily Challenge"
+   },
+   "tagline": {
+    "tr": "Herkes için aynı gün, aynı karakter, aynı kurallar.",
+    "en": "Same day, same hero, same rules for everyone."
+   },
+   "points": [
+    {
+     "tr": "Her gün karakter, harita ve iki değiştirici tarihe göre seçilir; dünyadaki herkes aynı turu oynar.",
+     "en": "Each day a hero, a map and two modifiers are picked from the date; everyone in the world plays the same run."
+    },
+    {
+     "tr": "Tamamlamak 80 Ay Taşı ve 1 Kan Yakutu verir; kazanırsan 2 Kan Yakutu daha.",
+     "en": "Finishing it gives 80 Moonstones and 1 Blood Ruby; winning adds 2 more Blood Rubies."
+    }
+   ],
+   "dailyMods": true
+  }
+ ],
+ "logo": {
+  "src": "/wiki/cn/logo.png",
+  "frames": 1,
+  "w": 252,
+  "h": 156
+ },
+ "chest": {
+  "src": "/wiki/cn/chest_closed.png",
+  "frames": 1,
+  "w": 32,
+  "h": 32
+ }
+}

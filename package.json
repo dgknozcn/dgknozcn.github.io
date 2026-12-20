@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "lint": "next lint"
+    "lint": "next lint",
+    "postbuild": "node tools/postbuild.mjs",
+    "wiki:data": "python3 tools/wiki/build_wiki_data.py"
   },
   "dependencies": {
     "clsx": "^2.1.1",
