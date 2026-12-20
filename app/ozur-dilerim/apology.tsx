@@ -51,7 +51,7 @@ export function Apology() {
   }
 
   return (
-    <main className="apology">
+    <main className={accepted ? "apology accepted" : "apology"}>
       <style>{css}</style>
       <div className="hearts" aria-hidden>
         {Array.from({ length: 14 }, (_, i) => (
@@ -96,41 +96,20 @@ export function Apology() {
   )
 }
 
+// ASCII rose animation rendered from "ascii-rose-animation" by nam3surnam33uxui
+// (https://github.com/nam3surnam33uxui/ascii-rose-animation, MIT License), art area only.
 function Rose() {
   return (
-    <svg className="rose" viewBox="0 0 200 320" role="img" aria-label="Kırmızı gül">
-      <defs>
-        <radialGradient id="petal" cx="50%" cy="40%" r="65%">
-          <stop offset="0%" stopColor="#ff4d6d" />
-          <stop offset="60%" stopColor="#d90429" />
-          <stop offset="100%" stopColor="#8d0019" />
-        </radialGradient>
-        <radialGradient id="petalDark" cx="50%" cy="40%" r="70%">
-          <stop offset="0%" stopColor="#e5383b" />
-          <stop offset="100%" stopColor="#6a040f" />
-        </radialGradient>
-        <linearGradient id="leaf" x1="0" x2="1">
-          <stop offset="0%" stopColor="#2d6a4f" />
-          <stop offset="100%" stopColor="#52b788" />
-        </linearGradient>
-      </defs>
-
-      <path className="stem" d="M100 310 C 96 260, 108 220, 100 175 S 98 130, 100 112" />
-      <path className="thorn t1" d="M99 250 l-9 -6 l10 1 z" />
-      <path className="thorn t2" d="M102 205 l9 -5 l-9 7 z" />
-      <path className="leaf l1" d="M100 230 C 70 225, 50 205, 46 185 C 70 188, 92 205, 100 230 Z" />
-      <path className="leaf l2" d="M101 190 C 130 186, 150 166, 155 146 C 130 150, 108 168, 101 190 Z" />
-
-      <g className="bloom">
-        <path className="p p1" fill="url(#petalDark)" d="M100 118 C 60 118, 46 88, 56 62 C 70 74, 86 84, 100 86 Z" />
-        <path className="p p2" fill="url(#petalDark)" d="M100 118 C 140 118, 154 88, 144 62 C 130 74, 114 84, 100 86 Z" />
-        <path className="p p3" fill="url(#petal)" d="M100 120 C 66 122, 58 92, 70 70 C 82 52, 118 52, 130 70 C 142 92, 134 122, 100 120 Z" />
-        <path className="p p4" fill="url(#petalDark)" d="M78 74 C 82 52, 98 44, 108 50 C 96 56, 90 66, 92 80 Z" />
-        <path className="p p5" fill="url(#petal)" d="M122 74 C 118 54, 104 46, 94 52 C 108 58, 112 68, 110 82 Z" />
-        <path className="p p6" fill="url(#petalDark)" d="M90 82 C 88 66, 98 58, 106 62 C 112 66, 110 78, 100 84 C 96 80, 94 80, 90 82 Z" />
-        <path className="p p7" fill="url(#petal)" d="M70 96 C 78 110, 92 116, 100 116 C 108 116, 122 110, 130 96 C 120 104, 80 104, 70 96 Z" />
-      </g>
-    </svg>
+    <video
+      className="rose"
+      src="/ozur-dilerim/gul.mp4"
+      poster="/ozur-dilerim/gul-poster.jpg"
+      autoPlay
+      muted
+      loop
+      playsInline
+      aria-label="Açan bir ASCII gül"
+    />
   )
 }
 
@@ -170,31 +149,18 @@ const css = `
 }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 
-.rose-wrap { position: relative; z-index: 2; display: grid; place-items: center; width: 100%; }
+.apology.accepted { background: #020203; }
+.apology.accepted .hearts { opacity: 0; transition: opacity 1.2s; }
+.rose-wrap { position: absolute; inset: 0; z-index: 2; }
 .rose {
-  width: min(70vw, 360px); height: auto; overflow: visible;
-  animation: roseGrow 3.6s cubic-bezier(.22,1,.36,1) both, sway 5s ease-in-out 3.6s infinite;
-  transform-origin: 50% 100%;
-  filter: drop-shadow(0 0 40px rgba(255, 77, 109, .35));
+  width: min(150vw, 100dvh * 1.02, 900px); height: auto; aspect-ratio: 720 / 702; display: block; max-width: none;
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+  background: #020203;
+  -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 62%, transparent 100%);
+  animation: roseIn 1.2s ease-out both;
 }
-@keyframes roseGrow { 0% { transform: scale(.15); opacity: 0; } 15% { opacity: 1; } 100% { transform: scale(1.35); } }
-@keyframes sway { 0%,100% { transform: scale(1.35) rotate(-1.5deg); } 50% { transform: scale(1.35) rotate(1.5deg); } }
-
-.stem { fill: none; stroke: #2d6a4f; stroke-width: 6; stroke-linecap: round;
-  stroke-dasharray: 220; stroke-dashoffset: 220; animation: draw 1.4s ease-out .1s forwards; }
-@keyframes draw { to { stroke-dashoffset: 0; } }
-.thorn { fill: #2d6a4f; opacity: 0; animation: pop .4s ease-out 1.2s forwards; }
-.leaf { fill: url(#leaf); transform-box: fill-box; transform: scale(0); opacity: 0; }
-.l1 { transform-origin: 100% 100%; animation: pop .7s cubic-bezier(.34,1.56,.64,1) .9s forwards; }
-.l2 { transform-origin: 0% 100%; animation: pop .7s cubic-bezier(.34,1.56,.64,1) 1.15s forwards; }
-.bloom .p { transform-box: fill-box; transform-origin: 50% 100%; transform: scale(0); opacity: 0;
-  animation: bloom .9s cubic-bezier(.34,1.56,.64,1) forwards; }
-.p1 { animation-delay: 1.4s !important; } .p2 { animation-delay: 1.5s !important; }
-.p3 { animation-delay: 1.65s !important; } .p4 { animation-delay: 1.85s !important; }
-.p5 { animation-delay: 1.95s !important; } .p6 { animation-delay: 2.1s !important; }
-.p7 { animation-delay: 2.25s !important; }
-@keyframes pop { to { transform: scale(1); opacity: 1; } }
-@keyframes bloom { 0% { transform: scale(0) rotate(-8deg); opacity: 0; } 100% { transform: scale(1) rotate(0); opacity: 1; } }
+@keyframes roseIn { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   .hearts { display: none; }
