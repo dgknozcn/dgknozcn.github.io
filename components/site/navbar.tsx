@@ -9,6 +9,7 @@ import { T } from "./t"
 const links = [
   { href: "/#games", tr: "Oyunlar", en: "Games" },
   { href: "/#crimson-night", tr: "Crimson Night", en: "Crimson Night" },
+  { href: "/crimson-night/wiki", tr: "Wiki", en: "Wiki" },
   { href: "/#apps", tr: "Uygulamalar", en: "Apps" },
   { href: "/#contact", tr: "İletişim", en: "Contact" },
 ]

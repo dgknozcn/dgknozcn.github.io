@@ -13,6 +13,7 @@ export function Footer() {
         </div>
         <FooterCol title={<T tr="Oyunlar" en="Games" />} items={[
           { href: "/#crimson-night", label: "Crimson Night: Blood Moon" },
+          { href: "/crimson-night/wiki", label: "Crimson Night Wiki" },
           { href: "/#games", label: "Tiny Junction" },
         ]} />
         <FooterCol title={<T tr="Yasal" en="Legal" />} items={[
