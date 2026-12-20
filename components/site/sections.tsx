@@ -24,6 +24,7 @@ import { Marquee } from "@/components/magicui/marquee"
 import { NumberTicker } from "@/components/magicui/number-ticker"
 import { ShimmerButton } from "@/components/magicui/shimmer-button"
 import { cn } from "@/lib/utils"
+import { wiki } from "@/lib/wiki/data"
 import { T } from "./t"
 
 /* ---------- shared ---------- */
@@ -83,13 +84,8 @@ export function TagStrip() {
 
 /* ---------- games bento ---------- */
 
-const cast = [
-  { src: "player_idle", tr: "Nöbetçi", en: "Watchman" },
-  { src: "priestess_idle", tr: "Rahibe", en: "Priestess" },
-  { src: "hunter_idle", tr: "Avcı", en: "Hunter" },
-  { src: "vampire_idle", tr: "Vampir", en: "Vampire" },
-  { src: "knight_idle", tr: "Şövalye", en: "Knight" },
-]
+// All playable heroes, in the game's order (idle sheets come from the wiki export).
+const cast = wiki.characters.map((c) => ({ id: c.id, src: c.sprite?.src ?? "", frames: c.sprite?.frames ?? 4, tr: c.name.tr, en: c.name.en }))
 
 function Card({ className, children }: { className?: string; children: React.ReactNode }) {
   return (
@@ -118,7 +114,7 @@ export function Games() {
 
         <div className="grid gap-4 md:grid-cols-6 md:grid-rows-[auto_auto]">
           {/* Crimson Night */}
-          <BlurFade inView className="md:col-span-4 md:row-span-2">
+          <BlurFade inView className="min-w-0 md:col-span-4 md:row-span-2">
             <Card className="h-full">
               <div className="relative flex h-full flex-col justify-between gap-10 p-7 md:p-10">
                 <div aria-hidden className="absolute -right-24 -top-24 size-80 rounded-full bg-[radial-gradient(circle_at_38%_34%,#ff7a6e,#d92a3a_40%,#5c0c18_75%)] opacity-60 blur-[2px]" />
@@ -126,6 +122,7 @@ export function Games() {
                 <div className="relative">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="rounded-full bg-crimson/15 px-2.5 py-1 text-xs font-medium text-crimson-soft ring-1 ring-crimson/30">iOS</span>
+                    <span className="rounded-full bg-crimson/15 px-2.5 py-1 text-xs font-medium text-crimson-soft ring-1 ring-crimson/30">Android</span>
                     <span className="rounded-full bg-white/5 px-2.5 py-1 text-xs text-foreground/70 ring-1 ring-white/10"><T tr="Çok yakında" en="Coming soon" /></span>
                   </div>
                   <img src="/img/crimson-night-logo.png" alt="Crimson Night: Blood Moon" width={252} height={156} className="pixelated mt-6 w-[min(100%,330px)] drop-shadow-[0_10px_30px_rgba(229,50,63,.35)]" />
@@ -137,14 +134,16 @@ export function Games() {
                   </p>
                 </div>
                 <div className="relative flex flex-wrap items-end justify-between gap-8">
-                  <ul className="flex gap-3 sm:gap-5" aria-label="Characters">
-                    {cast.map((c, i) => (
-                      <li key={c.src} className="flex flex-col items-center gap-2">
-                        <div className="sprite size-12 sm:size-16" style={{ backgroundImage: `url(/sprites/${c.src}.png)`, animationDelay: `${-i * 0.17}s` }} />
-                        <span className="font-pixel text-[11px] text-foreground/60"><T tr={c.tr} en={c.en} /></span>
-                      </li>
-                    ))}
-                  </ul>
+                  <div className="relative w-full min-w-0 sm:w-auto sm:flex-1" aria-label="Characters">
+                    <Marquee pauseOnHover className="p-0 [--duration:38s] [--gap:1.25rem] [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
+                      {cast.map((c, i) => (
+                        <div key={c.id} className="flex w-16 flex-col items-center gap-2">
+                          <div className="sprite size-12 sm:size-16" style={{ backgroundImage: `url(${c.src})`, ["--f" as string]: c.frames, animationDelay: `${-i * 0.17}s` }} />
+                          <span className="whitespace-nowrap font-pixel text-[11px] text-foreground/60"><T tr={c.tr} en={c.en} /></span>
+                        </div>
+                      ))}
+                    </Marquee>
+                  </div>
                   <a href="#crimson-night" className="group inline-flex items-center gap-1.5 text-sm font-medium text-foreground/90 hover:text-foreground">
                     <T tr="Oyunu incele" en="See the game" />
                     <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
@@ -324,6 +323,13 @@ export function CrimsonNight() {
           <span className="leading-tight">
             <span className="block text-[11px] text-foreground/60"><T tr="Çok yakında" en="Coming soon on the" /></span>
             <span className="block text-lg font-semibold tracking-tight">App Store</span>
+          </span>
+        </span>
+        <span className="inline-flex items-center gap-3 rounded-2xl border border-white/12 bg-black px-5 py-3">
+          <svg viewBox="0 0 24 24" className="size-7" aria-hidden><path fill="#00d7fe" d="M3.6 1.8 13.4 12l-9.8 10.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2z"/><path fill="#ffce00" d="m16.8 8.6-3.4 3.4 3.4 3.4 3.8-2.2c.8-.5.8-1.7 0-2.2z"/><path fill="#ff3a44" d="M16.8 15.4 13.4 12l-9.8 10.2c.4.2.9.2 1.4-.1z"/><path fill="#00f076" d="M5 1.9c-.5-.3-1-.3-1.4-.1L13.4 12l3.4-3.4z"/></svg>
+          <span className="leading-tight">
+            <span className="block text-[11px] text-foreground/60"><T tr="Çok yakında" en="Coming soon on" /></span>
+            <span className="block text-lg font-semibold tracking-tight">Google Play</span>
           </span>
         </span>
         <a href="/crimson-night/wiki" className="inline-flex items-center gap-1.5 rounded-2xl border border-white/12 px-5 py-3 text-sm font-medium text-foreground/90 transition-colors hover:border-crimson-soft/50 hover:text-foreground">
