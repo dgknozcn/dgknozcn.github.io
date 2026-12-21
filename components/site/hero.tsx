@@ -29,7 +29,7 @@ export function Hero() {
               <T tr="YENİ" en="NEW" />
             </span>
             <AnimatedShinyText className="inline-flex items-center px-3 py-1.5 text-foreground/70">
-              <T tr="Crimson Night: Blood Moon çok yakında App Store'da" en="Crimson Night: Blood Moon is coming to the App Store" />
+              <T tr="Crimson Night: Blood Moon App Store'da yayında" en="Crimson Night: Blood Moon is out now on the App Store" />
               <ChevronRight className="ml-1 size-3.5 transition-transform group-hover:translate-x-0.5" />
             </AnimatedShinyText>
           </a>
