@@ -123,7 +123,8 @@ export function Games() {
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="rounded-full bg-crimson/15 px-2.5 py-1 text-xs font-medium text-crimson-soft ring-1 ring-crimson/30">iOS</span>
                     <span className="rounded-full bg-crimson/15 px-2.5 py-1 text-xs font-medium text-crimson-soft ring-1 ring-crimson/30">Android</span>
-                    <span className="rounded-full bg-white/5 px-2.5 py-1 text-xs text-foreground/70 ring-1 ring-white/10"><T tr="Çok yakında" en="Coming soon" /></span>
+                    <a href="https://apps.apple.com/app/crimson-night-blood-moon/id6849163434" target="_blank" rel="noopener" className="rounded-full bg-white/10 px-2.5 py-1 text-xs font-medium text-foreground ring-1 ring-white/20 transition-colors hover:bg-white/15"><T tr="App Store'da yayında" en="Out now on the App Store" /></a>
+                    <span className="rounded-full bg-white/5 px-2.5 py-1 text-xs text-foreground/70 ring-1 ring-white/10"><T tr="Android çok yakında" en="Android coming soon" /></span>
                   </div>
                   <img src="/img/crimson-night-logo.png" alt="Crimson Night: Blood Moon" width={252} height={156} className="pixelated mt-6 w-[min(100%,330px)] drop-shadow-[0_10px_30px_rgba(229,50,63,.35)]" />
                   <p className="mt-5 max-w-md text-pretty text-[17px] leading-relaxed text-muted">
@@ -318,13 +319,13 @@ export function CrimsonNight() {
       </div>
 
       <div className="mx-auto mt-14 flex max-w-6xl flex-wrap items-center justify-center gap-4 px-6">
-        <span className="inline-flex items-center gap-3 rounded-2xl border border-white/12 bg-black px-5 py-3">
+        <a href="https://apps.apple.com/app/crimson-night-blood-moon/id6849163434" target="_blank" rel="noopener" aria-label="Download Crimson Night: Blood Moon on the App Store" className="inline-flex items-center gap-3 rounded-2xl border border-white/12 bg-black px-5 py-3 transition-colors hover:border-white/30">
           <svg viewBox="0 0 24 24" fill="currentColor" className="size-7" aria-hidden><path d="M16.37 12.6c-.02-2.28 1.86-3.38 1.95-3.43-1.06-1.55-2.71-1.76-3.3-1.79-1.4-.14-2.74.83-3.45.83-.71 0-1.81-.81-2.98-.79-1.53.02-2.94.89-3.73 2.26-1.59 2.76-.41 6.85 1.14 9.09.76 1.1 1.66 2.33 2.84 2.28 1.14-.05 1.57-.74 2.95-.74 1.37 0 1.77.74 2.97.71 1.23-.02 2-1.11 2.75-2.21.87-1.27 1.22-2.5 1.24-2.57-.03-.01-2.37-.91-2.38-3.64zM14.1 5.9c.63-.76 1.05-1.82.94-2.87-.9.04-2 .6-2.65 1.36-.58.67-1.09 1.75-.95 2.78 1 .08 2.03-.51 2.66-1.27z" /></svg>
           <span className="leading-tight">
-            <span className="block text-[11px] text-foreground/60"><T tr="Çok yakında" en="Coming soon on the" /></span>
+            <span className="block text-[11px] text-foreground/60"><T tr="Hemen indirin" en="Download on the" /></span>
             <span className="block text-lg font-semibold tracking-tight">App Store</span>
           </span>
-        </span>
+        </a>
         <span className="inline-flex items-center gap-3 rounded-2xl border border-white/12 bg-black px-5 py-3">
           <svg viewBox="0 0 24 24" className="size-7" aria-hidden><path fill="#00d7fe" d="M3.6 1.8 13.4 12l-9.8 10.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2z"/><path fill="#ffce00" d="m16.8 8.6-3.4 3.4 3.4 3.4 3.8-2.2c.8-.5.8-1.7 0-2.2z"/><path fill="#ff3a44" d="M16.8 15.4 13.4 12l-9.8 10.2c.4.2.9.2 1.4-.1z"/><path fill="#00f076" d="M5 1.9c-.5-.3-1-.3-1.4-.1L13.4 12l3.4-3.4z"/></svg>
           <span className="leading-tight">
